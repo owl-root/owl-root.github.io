@@ -12,7 +12,7 @@ export default defineConfig({
   server: { host: '127.0.0.1', port: 4321 },
   integrations: [
     starlight({
-      title: { en: 'OWL ROOT Docs', ar: 'وثائق OWL ROOT' },
+      title: { en: 'About OWL ROOT', ar: 'حول OWL ROOT' },
       logo: { src: './src/assets/mark.svg', alt: '' },
       favicon: '/favicon.svg',
       locales: {

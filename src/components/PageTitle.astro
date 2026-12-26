@@ -14,7 +14,7 @@ const home = id === '' || id === 'ar' || id === 'index' || id === 'ar/index';
 ---
 {section && (
   <nav class="way" aria-label={ar ? 'مسار الصفحة' : 'Path to this page'}>
-    <a href={ar ? '/ar/' : '/'}>{ar ? 'الوثائق' : 'Docs'}</a><Icon name="next" size={14} /><span>{section[ar ? 'ar' : 'en']}</span>
+    <a href={ar ? '/ar/' : '/'}>{ar ? 'حول' : 'About'}</a><Icon name="next" size={14} /><span>{section[ar ? 'ar' : 'en']}</span>
   </nav>
 )}
 <h1 id="_top">{title}</h1>
