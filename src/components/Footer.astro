@@ -1,29 +1,54 @@
 ---
-// Previous and next page, then the line about whose names these are. The same on every page.
+// The end of every page: the pages before and after, then whose site this is, where else to go, and the legal pages.
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
-import { mistake } from '../data/links';
+import { Icon as Social } from '@astrojs/starlight/components';
+import Icon from './Icon.astro';
+import { mistake, releases, instagram } from '../data/links';
 const ar = Astro.locals.starlightRoute.lang === 'ar';
 const base = ar ? '/ar' : '';
+const t = (en: string, a: string) => (ar ? a : en);
 ---
 <footer>
   <Pagination />
-  <div class="legal">
-    <nav>
-      <a href={`${base}/trust/terms/`}>{ar ? 'الشروط والترخيص' : 'Terms and license'}</a>
-      <a href={`${base}/trust/privacy/`}>{ar ? 'الخصوصية' : 'Privacy'}</a>
-      <a href={`${base}/trust/authorized-use/`}>{ar ? 'الاستخدام المصرّح به' : 'Authorized use'}</a>
-      <a href={`${base}/trust/trademarks-and-notices/`}>{ar ? 'العلامات التجارية والتراخيص' : 'Trademarks and notices'}</a>
-      <a href={mistake(Astro.url.pathname)}>{ar ? 'الإبلاغ عن خطأ في هذه الصفحة' : 'Report a mistake on this page'}</a>
+  <div class="end">
+    <div class="who">
+      <p class="name" dir="ltr">OWL ROOT</p>
+      <p>{t('A desktop workspace for Kali Linux, by the NIGHT ROOT team.', 'مساحة عمل مكتبية لكالي لينكس، من فريق NIGHT ROOT.')}</p>
+      <p class="social">
+        <a href={instagram} rel="me"><Social name="instagram" size="1.125rem" />Instagram</a>
+        <a href={releases} rel="me"><Social name="github" size="1.125rem" />GitHub</a>
+      </p>
+    </div>
+    <nav aria-label={t('Help', 'المساعدة')}>
+      <h2>{t('Help', 'المساعدة')}</h2>
+      <a href={`${base}/help/`}><Icon name="help" size={16} />{t('Fix a problem', 'حل المشكلات')}</a>
+      <a href={`${base}/releases/`}><Icon name="releases" size={16} />{t('What changed', 'ما الذي تغيّر')}</a>
+      <a href={mistake(Astro.url.pathname)}><Icon name="flag" size={16} />{t('Report a mistake here', 'الإبلاغ عن خطأ هنا')}</a>
     </nav>
-    <p>{ar
-      ? 'من فريق NIGHT ROOT. مشروع مستقل لا يتبع OffSec ولا Microsoft. اسم KALI LINUX ™ علامة تجارية لشركة OffSec.'
-      : 'By the NIGHT ROOT team. An independent project, not affiliated with OffSec or Microsoft. KALI LINUX ™ is a trademark of OffSec.'}</p>
+    <nav aria-label={t('Terms', 'الشروط')}>
+      <h2>{t('Terms', 'الشروط')}</h2>
+      <a href={`${base}/trust/terms/`}><Icon name="terms" size={16} />{t('Terms and license', 'الشروط والترخيص')}</a>
+      <a href={`${base}/trust/privacy/`}><Icon name="privacy" size={16} />{t('Privacy', 'الخصوصية')}</a>
+      <a href={`${base}/trust/authorized-use/`}><Icon name="allowed" size={16} />{t('Authorized use', 'الاستخدام المصرّح به')}</a>
+      <a href={`${base}/trust/trademarks-and-notices/`}><Icon name="marks" size={16} />{t('Trademarks and licenses', 'العلامات التجارية والتراخيص')}</a>
+    </nav>
+    <p class="marks">{t('An independent project, not affiliated with OffSec or Microsoft. KALI LINUX ™ is a trademark of OffSec.', 'مشروع مستقل لا يتبع OffSec ولا Microsoft. اسم KALI LINUX ™ علامة تجارية لشركة OffSec.')}</p>
   </div>
 </footer>
 <style>
-  footer { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
-  .legal { border-top: 1px solid var(--sl-color-hairline-light); padding-top: 1.25rem; font-size: 0.8125rem; color: var(--sl-color-gray-3); }
-  nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-  a { color: var(--sl-color-gray-2); text-underline-offset: 0.2em; }
-  p { margin: 0.75rem 0 0; }
+  footer { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 3.5rem; }
+  .end { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); gap: 1.5rem 2rem; padding-top: 2rem; border-top: 1px solid var(--sl-color-hairline-light); font-size: 0.875rem; line-height: 1.7; color: var(--sl-color-gray-3); }
+  p { margin: 0; }
+  .name { margin-bottom: 0.25rem; font-size: 1.0625rem; font-weight: 700; color: var(--sl-color-white); }
+  :global([dir='rtl']) .name { text-align: right; }
+  h2 { margin: 0 0 0.375rem; font-size: 0.875rem; font-weight: 700; line-height: 1.7; color: var(--sl-color-white); }
+  a { display: flex; align-items: center; gap: 0.5rem; padding-block: 0.25rem; color: var(--sl-color-gray-2); text-decoration: none; }
+  a:hover { color: var(--sl-color-white); text-decoration: underline; text-underline-offset: 0.25em; }
+  a :global(svg) { flex: none; color: var(--sl-color-gray-3); }
+  a:hover :global(svg) { color: inherit; }
+  .social { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.75rem; }
+  .marks { grid-column: 1 / -1; padding-top: 1rem; border-top: 1px solid var(--sl-color-hairline-light); font-size: 0.8125rem; }
+  @media (max-width: 49.99rem) { a { padding-block: 0.5rem; } }
+  @media (max-width: 40rem) { .end { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .who { grid-column: 1 / -1; } }
+  @media (max-width: 24rem) { .end { grid-template-columns: minmax(0, 1fr); } }
 </style>
