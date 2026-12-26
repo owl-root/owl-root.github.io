@@ -1,9 +1,9 @@
 ---
 // Previous and next page, then the line about whose names these are. The same on every page.
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
+import { mistake } from '../data/links';
 const ar = Astro.locals.starlightRoute.lang === 'ar';
 const base = ar ? '/ar' : '';
-const mistake = 'https://github.com/owl-root/owl-root.github.io/issues/new?template=page.yml&page=' + encodeURIComponent(Astro.url.pathname);
 ---
 <footer>
   <Pagination />
@@ -13,7 +13,7 @@ const mistake = 'https://github.com/owl-root/owl-root.github.io/issues/new?templ
       <a href={`${base}/trust/privacy/`}>{ar ? 'الخصوصية' : 'Privacy'}</a>
       <a href={`${base}/trust/authorized-use/`}>{ar ? 'الاستخدام المصرّح به' : 'Authorized use'}</a>
       <a href={`${base}/trust/trademarks-and-notices/`}>{ar ? 'العلامات التجارية والتراخيص' : 'Trademarks and notices'}</a>
-      <a href={mistake}>{ar ? 'الإبلاغ عن خطأ في هذه الصفحة' : 'Report a mistake on this page'}</a>
+      <a href={mistake(Astro.url.pathname)}>{ar ? 'الإبلاغ عن خطأ في هذه الصفحة' : 'Report a mistake on this page'}</a>
     </nav>
     <p>{ar
       ? 'من فريق NIGHT ROOT. مشروع مستقل لا يتبع OffSec ولا Microsoft. اسم KALI LINUX ™ علامة تجارية لشركة OffSec.'

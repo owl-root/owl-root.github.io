@@ -1,0 +1,27 @@
+---
+// The column beside the text: the headings of the page, and under them what a reader needs when the page did not help.
+import Default from '@astrojs/starlight/components/PageSidebar.astro';
+import Icon from './Icon.astro';
+import { mistake } from '../data/links';
+const { toc, lang, id } = Astro.locals.starlightRoute;
+const ar = lang === 'ar';
+const onHelp = id === 'help' || id === 'ar/help';
+---
+<Default />
+{toc && (
+  <div class="more sl-hidden lg:sl-block">
+    <h2>{ar ? 'هل تحتاج إلى مساعدة؟' : 'Need help?'}</h2>
+    <ul>
+      {!onHelp && <li><a href={ar ? '/ar/help/' : '/help/'}><Icon name="help" size={16} />{ar ? 'حل المشكلات' : 'Fix a problem'}</a></li>}
+      <li><a href={mistake(Astro.url.pathname)}><Icon name="flag" size={16} />{ar ? 'الإبلاغ عن خطأ في هذه الصفحة' : 'Report a mistake on this page'}</a></li>
+    </ul>
+  </div>
+)}
+<style>
+  .more { width: calc(var(--sl-sidebar-width) - 2 * var(--sl-sidebar-pad-x)); margin: 0.5rem var(--sl-sidebar-pad-x) 2rem; padding-top: 1.25rem; border-top: 1px solid var(--sl-color-hairline-light); }
+  h2 { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 700; line-height: 1.5; color: var(--sl-color-white); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0; font-size: 0.8125rem; line-height: 1.6; color: var(--sl-color-gray-3); text-decoration: none; }
+  a:hover { color: var(--sl-color-white); }
+  a :global(.icon) { flex: none; }
+</style>

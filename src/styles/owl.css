@@ -39,10 +39,23 @@
 html:not([data-has-toc]) { --sl-content-width: 60rem; }
 html:not([data-has-toc]) .content-panel + .content-panel { border-top: 0; padding-top: 0; }
 
-/* The menu folded away on a wide screen (the button in the bar). */
+/* ---- Wide screens ---- */
+
+/* The site is never wider than its frame. What a window has beyond it is shared by both sides, so the menu, the text and
+   the headings stay together in the middle. The menu's own colour still reaches the edge of the window. */
+:root { --owl-frame: 88rem; --owl-side: 0rem; }
+@media (min-width: 88rem) {
+  :root { --owl-side: calc((100vw - var(--owl-frame)) / 2); }
+}
 @media (min-width: 50rem) {
-  [data-menu='closed'] { --sl-content-inline-start: 0rem !important; }
+  /* The tool sets the same value with two attributes ([data-has-sidebar] and one of its own), so ours names one more. */
+  :root[data-has-sidebar][data-theme] { --sl-content-inline-start: calc(var(--owl-side) + var(--sl-sidebar-width)); }
+  /* Folded away with the button in the bar. */
+  :root[data-has-sidebar][data-theme][data-menu='closed'] { --sl-content-inline-start: var(--owl-side); }
   [data-menu='closed'] .sidebar-pane { display: none; }
+  .page > .header { padding-inline: calc(var(--owl-side) + var(--sl-nav-pad-x)); }
+  .sidebar-pane { width: calc(var(--owl-side) + var(--sl-sidebar-width)); padding-inline-start: var(--owl-side); }
+  .main-frame { padding-inline-end: var(--owl-side); }
 }
 /* Thin bars, so the menu and the page read as one surface. */
 .sidebar-pane, .right-sidebar { scrollbar-width: thin; scrollbar-color: var(--sl-color-gray-5) transparent; }
@@ -64,3 +77,47 @@ kbd { direction: ltr; unicode-bidi: isolate; }
 
 .sl-markdown-content img:not(.not-content *) { border: 1px solid var(--sl-color-hairline-light); border-radius: 6px; }
 :focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+
+/* ---- Phones ---- */
+
+/* The menu where popovers are unknown: hidden until our button opens it. Without this it covers every page for good. */
+@supports not selector(:popover-open) {
+  @media (max-width: 49.99rem) {
+    .sidebar-pane { display: none; }
+    [data-menu-open] .sidebar-pane { display: block; }
+    [data-menu-open] body { overflow: hidden; }
+  }
+}
+
+@media (max-width: 40rem) {
+  /* One row under another: its first cell is the heading, the others carry the name of their column. */
+  .sl-markdown-content table:not(.not-content *) { display: block; line-height: 1.7; }
+  .sl-markdown-content thead:not(.not-content *) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sl-markdown-content :is(tbody, tr, td):not(.not-content *) { display: block; }
+  .sl-markdown-content tbody tr:not(.not-content *) { padding-block: 0.875rem; border-bottom: 1px solid var(--sl-color-hairline-light); }
+  .sl-markdown-content tbody tr:first-child:not(.not-content *) { border-top: 1px solid var(--sl-color-hairline-light); }
+  .sl-markdown-content td:not(.not-content *) { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .sl-markdown-content td:first-child:not(.not-content *) { font-weight: 700; color: var(--sl-color-white); }
+  .sl-markdown-content td + td:not(.not-content *) { margin-top: 0.25rem; }
+  .sl-markdown-content table:not(.cols-2) td[data-name]::before { content: attr(data-name) ': '; color: var(--sl-color-gray-3); }
+}
+
+/* Fingers need more room than a mouse. */
+@media (max-width: 49.99rem) {
+  .site-title { min-height: 2.75rem; }
+  .menu > li > a, .menu summary { min-height: 2.75rem; }
+  .menu ul a { padding-block: 0.625rem; }
+  .way a { padding-block: 0.625rem; }
+  .legal nav a { padding-block: 0.5rem; }
+}
+
+/* The copy button lay over the command on a touch screen. Its own column keeps both readable. */
+@media (hover: none) {
+  .expressive-code .frame pre .ec-line .code { padding-inline-end: 3.75rem; }
+  .expressive-code .copy button { opacity: 1; background: var(--sl-color-gray-6); }
+}
+
+/* In Arabic the magnifier stood at the wrong end of the search box, on a phone over the word for cancel. */
+[dir='rtl'] #starlight__search .pagefind-ui__form::before { left: auto; right: calc(20px * var(--pagefind-ui-scale)); }
+[dir='rtl'] #starlight__search .pagefind-ui__search-clear { right: auto; }
+[dir='rtl'] #starlight__search .pagefind-ui__search-input { padding: 0 calc(54px * var(--pagefind-ui-scale)) 0 calc(70px * var(--pagefind-ui-scale)); }

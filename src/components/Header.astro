@@ -24,17 +24,30 @@ const { hasSidebar } = Astro.locals.starlightRoute;
 <script>
   const button = document.getElementById('menu-button');
   const pane = document.getElementById('starlight__sidebar');
+  const page = document.querySelector('.main-frame');
   const wide = matchMedia('(min-width: 50em)');
   const root = document.documentElement;
-  const show = () => button?.setAttribute('aria-expanded', String(wide.matches ? root.dataset.menu !== 'closed' : !!pane?.matches(':popover-open')));
+  // iPhones before iOS 17 and older Androids do not know popovers. There we open and close the menu ourselves.
+  const popovers = 'popover' in HTMLElement.prototype;
+  const isOpen = () => (wide.matches ? root.dataset.menu !== 'closed' : popovers ? !!pane?.matches(':popover-open') : 'menuOpen' in root.dataset);
+  const show = () => button?.setAttribute('aria-expanded', String(isOpen()));
+  const phoneMenu = (open: boolean) => {
+    if (popovers) { if (!open && pane?.matches(':popover-open')) pane.hidePopover(); return; }
+    if (open) root.dataset.menuOpen = ''; else delete root.dataset.menuOpen;
+    page?.toggleAttribute('inert', open);
+    show();
+  };
   button?.addEventListener('click', () => {
-    if (!wide.matches) return;
+    if (!wide.matches) { if (!popovers) phoneMenu(!isOpen()); return; }
     if (root.dataset.menu === 'closed') delete root.dataset.menu; else root.dataset.menu = 'closed';
     try { localStorage.setItem('owl-menu', root.dataset.menu ?? 'open'); } catch { /* the choice then lasts for this page only */ }
     show();
   });
   pane?.addEventListener('toggle', show);
-  wide.addEventListener('change', show);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !popovers && isOpen() && !wide.matches) { phoneMenu(false); button?.focus(); } });
+  wide.addEventListener('change', () => { phoneMenu(false); show(); });
+  // Going back brings a page as it was left, with its menu open over it.
+  addEventListener('pageshow', (e) => { if (e.persisted) phoneMenu(false); });
   show();
 </script>
 <style>
@@ -46,6 +59,8 @@ const { hasSidebar } = Astro.locals.starlightRoute;
   @media (max-width: 49.99rem) {
     :global(:root:has(#starlight__sidebar:popover-open)) .menu :global(.icon-close) { display: block; }
     :global(:root:has(#starlight__sidebar:popover-open)) .menu :global(.icon-menu) { display: none; }
+    :global([data-menu-open]) .menu :global(.icon-close) { display: block; }
+    :global([data-menu-open]) .menu :global(.icon-menu) { display: none; }
   }
   .search { display: flex; justify-content: flex-end; }
   .choices { display: none; }
