@@ -7,6 +7,18 @@ tableOfContents:
 
 Each line names the edition it belongs to. Older versions are on the [releases page](https://github.com/amor1r00/night-root-releases/releases).
 
+## 0.1.0-beta.79
+
+2026-12-26
+
+- All editions: the window has one bar in place of two. It moves the window, and holds the buttons to minimize, maximize and close it, also over the opening, the settings and questions.
+- All editions: in a narrow window, or with a large interface size, the bar gives up its address box before anything else.
+- All editions: if the interface does not open within 20 seconds, the bar of the system comes back, so the window can be closed.
+- All editions: a backdrop you make never replaces another without a question, also when the names look alike, and one with an Arabic name is updated instead of being added again.
+- All editions: the page that makes a backdrop shows the file you chose last, respects the wish for less motion, and turns on a backdrop that was disabled.
+- All editions: restoring the default settings changes all of them or none, and says when some could not be saved.
+- Kali Linux: a moving backdrop is a still picture on battery there too.
+
 ## 0.1.0-beta.78
 
 2026-12-26
