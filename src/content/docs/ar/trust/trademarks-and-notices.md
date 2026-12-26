@@ -204,4 +204,4 @@ description: لمن هذه الأسماء والبرامج.
 
 ## هذا الموقع
 
-بُني بأداة [Starlight](https://starlight.astro.build/) (بترخيص MIT). والخطان: Noto Sans وNoto Sans Arabic، بترخيص SIL Open Font License 1.1.
+بُني بأداة [Starlight](https://starlight.astro.build/) (بترخيص MIT). والخطان: Noto Sans وNoto Sans Arabic، بترخيص SIL Open Font License 1.1. والأيقونات من Lucide (بترخيص ISC).

@@ -204,4 +204,4 @@ Kali Linux, WSL and the security tools are not part of the app. Setup downloads 
 
 ## This site
 
-Built with [Starlight](https://starlight.astro.build/) (MIT). Fonts: Noto Sans and Noto Sans Arabic, SIL Open Font License 1.1.
+Built with [Starlight](https://starlight.astro.build/) (MIT). Fonts: Noto Sans and Noto Sans Arabic, SIL Open Font License 1.1. Icons: Lucide (ISC).

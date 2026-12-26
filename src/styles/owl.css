@@ -9,7 +9,7 @@
   --sl-color-text-accent: var(--sl-color-white); --sl-color-text-invert: #042019;
   --sl-color-hairline: #2b2b2b; --sl-color-hairline-light: #333537; --sl-color-hairline-shade: #2b2b2b;
   --sl-color-bg-inline-code: #2a2c2e;
-  --owl-fill: #2dd4a8; --owl-on-fill: #042019; --owl-row: rgb(45 212 168 / 0.13);
+  --owl-fill: #2dd4a8; --owl-on-fill: #042019; --owl-row: rgb(45 212 168 / 0.13); --owl-hover: rgb(255 255 255 / 0.06);
   --sl-text-h1: 2.125rem; --sl-text-h2: 1.5rem; --sl-text-h3: 1.1875rem; --sl-text-h4: 1.0625rem;
   --sl-content-width: 46rem;
   --sl-line-height: 1.7;
@@ -21,7 +21,7 @@
   --sl-color-text-accent: var(--sl-color-white); --sl-color-text-invert: #ffffff;
   --sl-color-hairline: #e3e6e6; --sl-color-hairline-light: #dfe2e3; --sl-color-hairline-shade: #e3e6e6;
   --sl-color-bg-inline-code: #eef0f0;
-  --owl-fill: #0b7359; --owl-on-fill: #ffffff; --owl-row: rgb(11 115 89 / 0.1);
+  --owl-fill: #0b7359; --owl-on-fill: #ffffff; --owl-row: rgb(11 115 89 / 0.1); --owl-hover: rgb(0 0 0 / 0.05);
 }
 /* Arabic letters carry dots and marks above and below: more room between lines. */
 :lang(ar) { --sl-line-height: 1.95; --sl-line-height-headings: 1.5; }
@@ -35,14 +35,19 @@
 .sl-markdown-content h2:not(.not-content *) { margin-top: 2.75rem; }
 .sl-markdown-content strong { color: var(--sl-color-white); }
 
-/* The chosen page, marked as the app marks a chosen tool. */
-.sidebar-content a[aria-current='page'], .sidebar-content a[aria-current='page']:hover {
-  background: var(--owl-row); color: var(--sl-color-white); font-weight: 700; border-radius: 0 4px 4px 0; box-shadow: inset 2px 0 0 var(--sl-color-accent);
-}
-[dir='rtl'] .sidebar-content a[aria-current='page'] { border-radius: 4px 0 0 4px; box-shadow: inset -2px 0 0 var(--sl-color-accent); }
+/* A page without a list of its headings (the first page) uses the width, and is one piece with its title. */
+html:not([data-has-toc]) { --sl-content-width: 60rem; }
+html:not([data-has-toc]) .content-panel + .content-panel { border-top: 0; padding-top: 0; }
 
-/* The first page is one piece: no line between its title and its words. */
-[data-has-hero] .content-panel + .content-panel, html:not([data-has-sidebar]) .content-panel + .content-panel { border-top: 0; padding-top: 0; }
+/* The menu folded away on a wide screen (the button in the bar). */
+@media (min-width: 50rem) {
+  [data-menu='closed'] { --sl-content-inline-start: 0rem !important; }
+  [data-menu='closed'] .sidebar-pane { display: none; }
+}
+/* Thin bars, so the menu and the page read as one surface. */
+.sidebar-pane, .right-sidebar { scrollbar-width: thin; scrollbar-color: var(--sl-color-gray-5) transparent; }
+/* On a phone our button is at the start of the bar, so its end needs no room for another one. */
+@media (max-width: 49.99rem) { [data-has-sidebar] .header { padding-inline-end: var(--sl-nav-pad-x); } }
 /* Commands read left to right in both languages, whatever draws the block. */
 pre, pre code { direction: ltr; text-align: left; }
 

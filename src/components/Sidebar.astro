@@ -1,0 +1,52 @@
+---
+// The menu: the first page, then the sections with a picture each. The same on every page.
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
+import Icon from './Icon.astro';
+import { sections } from '../data/sections';
+const { sidebar } = Astro.locals.starlightRoute;
+const [first, ...groups] = sidebar;
+---
+<SidebarPersister>
+  <ul class="menu">
+    {first?.type === 'link' && (
+      <li><a class="first" href={first.href} aria-current={first.isCurrent ? 'page' : undefined}><Icon name="overview" />{first.label}</a></li>
+    )}
+    {groups.map((g, i) => g.type === 'group' && (
+      <li>
+        <details open>
+          <summary><Icon name={sections[i].id} /><span>{g.label}</span><Icon name="next" size={16} /></summary>
+          <SidebarRestorePoint />
+          <ul>
+            {g.entries.map((e) => e.type === 'link' && (
+              <li><a href={e.href} aria-current={e.isCurrent ? 'page' : undefined}>{e.label}</a></li>
+            ))}
+          </ul>
+        </details>
+      </li>
+    ))}
+  </ul>
+</SidebarPersister>
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+<style>
+  ul { list-style: none; margin: 0; padding: 0; }
+  .menu > li + li { margin-top: 0.375rem; }
+  summary, .first { display: flex; align-items: center; gap: 0.625rem; min-height: 2.25rem; padding: 0.25rem 0.625rem; border-radius: 6px; font-weight: 700; line-height: 1.4; color: var(--sl-color-white); cursor: pointer; user-select: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary { list-style: none; }
+  summary span { flex: 1; }
+  summary :global(.icon), .first :global(.icon) { flex: none; color: var(--sl-color-gray-3); }
+  summary :global(.icon-next) { transition: rotate 0.15s; }
+  :global([dir='rtl']) summary :global(.icon-next) { rotate: 180deg; }
+  details[open] > summary :global(.icon-next) { rotate: 90deg; }
+  a { text-decoration: none; }
+  ul ul { margin-inline-start: 1.1875rem; padding-inline-start: 0.5rem; border-inline-start: 1px solid var(--sl-color-hairline-light); }
+  ul ul a { display: block; padding: 0.375rem 0.625rem; border-radius: 6px; font-size: 0.9375rem; line-height: 1.5; color: var(--sl-color-gray-2); }
+  summary:hover, a:hover { background: var(--owl-hover); color: var(--sl-color-white); }
+  a[aria-current='page'], a[aria-current='page']:hover { background: var(--owl-row); color: var(--sl-color-white); font-weight: 700; box-shadow: inset 2px 0 0 var(--sl-color-accent); }
+  :global([dir='rtl']) a[aria-current='page'] { box-shadow: inset -2px 0 0 var(--sl-color-accent); }
+  .first[aria-current='page'] :global(.icon) { color: var(--sl-color-accent); }
+  @media (min-width: 50rem) { summary, .first { font-size: 0.9375rem; } ul ul a { font-size: 0.875rem; } }
+  @media (prefers-reduced-motion: reduce) { summary :global(.icon-next) { transition: none; } }
+</style>

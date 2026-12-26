@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import linksValidator from 'starlight-links-validator';
+import { sections } from './src/data/sections.ts';
 
 export default defineConfig({
   site: 'https://owl-root.github.io',
@@ -16,17 +17,23 @@ export default defineConfig({
         ar: { label: 'العربية', lang: 'ar', dir: 'rtl' },
       },
       customCss: ['./src/styles/fonts.css', './src/styles/owl.css'],
-      components: { PageTitle: './src/components/PageTitle.astro', Footer: './src/components/Footer.astro' },
+      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/amor1r00/night-root-releases' }],
+      // Before the first paint, so a folded menu does not flash open.
+      head: [{ tag: 'script', content: "try{if(localStorage.getItem('owl-menu')==='closed')document.documentElement.dataset.menu='closed'}catch{}" }],
+      components: {
+        Header: './src/components/Header.astro',
+        MobileMenuToggle: './src/components/NoToggle.astro',
+        Sidebar: './src/components/Sidebar.astro',
+        PageTitle: './src/components/PageTitle.astro',
+        Footer: './src/components/Footer.astro',
+      },
       // Pagefind's own ranking. It found the right Arabic page more often than Starlight's.
       pagefind: { ranking: { pageLength: 0.75, termFrequency: 1, termSaturation: 1.4, termSimilarity: 1 } },
       expressiveCode: { themes: ['dark-plus', 'light-plus'], styleOverrides: { borderRadius: '6px', frames: { shadowColor: 'transparent' } } },
       plugins: [linksValidator()],
       sidebar: [
-        { label: 'Start', translations: { ar: 'البداية' }, items: ['start/what-is-owl-root', 'start/first-session'] },
-        { label: 'Install', translations: { ar: 'التثبيت' }, items: ['install', 'install/windows', 'install/kali', 'install/verify', 'install/update-and-remove'] },
-        { label: 'Use', translations: { ar: 'الاستخدام' }, items: ['use/commands-and-terminal', 'use/scan'] },
-        { label: 'Help', translations: { ar: 'المساعدة' }, items: ['help', 'releases'] },
-        { label: 'Trust', translations: { ar: 'الثقة' }, items: ['trust/security', 'trust/report-a-vulnerability', 'trust/authorized-use', 'trust/privacy', 'trust/terms', 'trust/trademarks-and-notices'] },
+        { label: 'Overview', translations: { ar: 'نظرة عامة' }, link: '/' },
+        ...sections.map((s) => ({ label: s.en, translations: { ar: s.ar }, items: s.pages })),
       ],
     }),
   ],

@@ -1,0 +1,57 @@
+---
+// The bar at the top: the menu button first, where reading begins, then the name, the search, and the choices.
+// On a phone the button opens the menu over the page. On a wide screen it folds the menu away, and the browser remembers it.
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Icon from './Icon.astro';
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+<div class="bar">
+  <div class="name">
+    {hasSidebar && (
+      <button id="menu-button" class="menu print:hidden" type="button" popovertarget="starlight__sidebar" aria-controls="starlight__sidebar" aria-label={Astro.locals.t('menuButton.accessibleLabel')} title={Astro.locals.t('menuButton.accessibleLabel')}>
+        <Icon name="menu" size={22} /><Icon name="close" size={22} />
+      </button>
+    )}
+    <SiteTitle />
+  </div>
+  <div class="search print:hidden"><Search /></div>
+  <div class="choices print:hidden"><SocialIcons /><ThemeSelect /><LanguageSelect /></div>
+</div>
+<script>
+  const button = document.getElementById('menu-button');
+  const pane = document.getElementById('starlight__sidebar');
+  const wide = matchMedia('(min-width: 50em)');
+  const root = document.documentElement;
+  const show = () => button?.setAttribute('aria-expanded', String(wide.matches ? root.dataset.menu !== 'closed' : !!pane?.matches(':popover-open')));
+  button?.addEventListener('click', () => {
+    if (!wide.matches) return;
+    if (root.dataset.menu === 'closed') delete root.dataset.menu; else root.dataset.menu = 'closed';
+    try { localStorage.setItem('owl-menu', root.dataset.menu ?? 'open'); } catch { /* the choice then lasts for this page only */ }
+    show();
+  });
+  pane?.addEventListener('toggle', show);
+  wide.addEventListener('change', show);
+  show();
+</script>
+<style>
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; height: 100%; }
+  .name { display: flex; align-items: center; gap: 0.625rem; min-width: 0; }
+  .menu { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; margin-inline-start: -0.5rem; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--sl-color-gray-1); cursor: pointer; }
+  .menu:hover { background: var(--owl-hover); color: var(--sl-color-white); }
+  .menu :global(.icon-close) { display: none; }
+  @media (max-width: 49.99rem) {
+    :global(:root:has(#starlight__sidebar:popover-open)) .menu :global(.icon-close) { display: block; }
+    :global(:root:has(#starlight__sidebar:popover-open)) .menu :global(.icon-menu) { display: none; }
+  }
+  .search { display: flex; justify-content: flex-end; }
+  .choices { display: none; }
+  @media (min-width: 50rem) {
+    .bar { grid-template-columns: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x)) minmax(0, 1fr) auto; gap: 1.5rem; }
+    .search { justify-content: flex-start; }
+    .choices { display: flex; align-items: center; gap: 1.25rem; }
+  }
+</style>

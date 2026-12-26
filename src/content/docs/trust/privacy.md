@@ -45,6 +45,6 @@ If this policy changes, the Application will show the new version and ask you to
 This part is about the site you are reading, not about the application.
 
 - The site has no cookies, no analytics, and no fonts or scripts from other companies.
-- Your choice of a light or dark page stays in your browser.
+- Your choice of a light or dark page, and whether the menu is folded, stay in your browser.
 - Search runs in your browser. What you type in it is not sent anywhere.
 - GitHub hosts the site and records the IP addresses of visitors for security ([About GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)).
