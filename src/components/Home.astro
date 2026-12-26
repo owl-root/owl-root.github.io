@@ -16,12 +16,14 @@ const titles = new Map((await getCollection('docs')).map((p) => [p.id, p.data.ti
 const title = (page: string) => titles.get(lang === 'ar' ? `ar/${page}` : page);
 ---
 <div class="home not-content">
-  <p class="lead">{t.lead}</p>
-  <div class="ways">
-    <a class="main" href={`${base}/install/windows/`}>{t.windows}</a>
-    <a href={`${base}/install/kali/`}>{t.kali}</a>
+  <div class="intro">
+    <p class="lead">{t.lead}</p>
+    <div class="ways">
+      <a class="main" href={`${base}/install/windows/`}>{t.windows}</a>
+      <a href={`${base}/install/kali/`}>{t.kali}</a>
+    </div>
+    <p class="rule">{t.rule}</p>
   </div>
-  <p class="rule">{t.rule}</p>
   <div class="sections">
     {sections.map((s) => (
       <section>
@@ -35,8 +37,10 @@ const title = (page: string) => titles.get(lang === 'ar' ? `ar/${page}` : page);
       </section>
     ))}
   </div>
-  <Image class="shot wide" src={lang === 'ar' ? ar : en} alt={t.alt} widths={[640, 960, 1400]} sizes="(min-width: 80rem) 60rem, 100vw" loading="lazy" />
-  <Image class="shot narrow" src={lang === 'ar' ? arCard : enCard} alt={t.card} widths={[480, 1020]} sizes="100vw" loading="lazy" />
+  <div class="picture">
+    <Image class="shot wide" src={lang === 'ar' ? ar : en} alt={t.alt} widths={[640, 960, 1400]} sizes="(min-width: 100rem) 46rem, (min-width: 80rem) 60rem, 100vw" loading="eager" />
+    <Image class="shot narrow" src={lang === 'ar' ? arCard : enCard} alt={t.card} widths={[480, 1020]} sizes="100vw" loading="lazy" />
+  </div>
   <p class="version">{t.version[0]} <bdi dir="ltr">0.1.0-beta.76</bdi>{t.version[1]}</p>
 </div>
 <style>
@@ -60,6 +64,16 @@ const title = (page: string) => titles.get(lang === 'ar' ? `ar/${page}` : page);
   .wide { display: block; }
   .narrow { display: none; }
   .version { margin: 1.5rem 0 0; font-size: 0.875rem; color: var(--sl-color-gray-3); }
+  /* On a large screen the picture stands beside the words, and every section fits its pages in one or two lines. */
+  @media (min-width: 100rem) {
+    .home { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 3.5rem; align-items: center; }
+    .picture { grid-row: 1; grid-column: 2; }
+    .shot { margin-top: 0; }
+    .sections, .version { grid-column: 1 / -1; }
+    .lead { font-size: 1.375rem; }
+    section { grid-template-columns: minmax(0, 5fr) minmax(0, 14fr); }
+    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   @media (max-width: 60rem) { ul { grid-template-columns: 1fr; } }
   @media (max-width: 40rem) {
     section { grid-template-columns: 1fr; padding: 1rem; }

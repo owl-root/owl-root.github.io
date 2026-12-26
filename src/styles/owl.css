@@ -20,7 +20,7 @@
   --sl-color-accent-low: #d8ece6; --sl-color-accent: #0b7359; --sl-color-accent-high: #075441;
   --sl-color-text-accent: var(--sl-color-white); --sl-color-text-invert: #ffffff;
   --sl-color-hairline: #e3e6e6; --sl-color-hairline-light: #dfe2e3; --sl-color-hairline-shade: #e3e6e6;
-  --sl-color-bg-inline-code: #eef0f0;
+  --sl-color-bg-inline-code: #eef0f0; --sl-color-bg-sidebar: #f6f7f7;
   --owl-fill: #0b7359; --owl-on-fill: #ffffff; --owl-row: rgb(11 115 89 / 0.1); --owl-hover: rgb(0 0 0 / 0.05);
 }
 /* Arabic letters carry dots and marks above and below: more room between lines. */
@@ -36,26 +36,35 @@
 .sl-markdown-content strong { color: var(--sl-color-white); }
 
 /* A page without a list of its headings (the first page) uses the width, and is one piece with its title. */
-html:not([data-has-toc]) { --sl-content-width: 60rem; }
+html:not([data-has-toc]) { --sl-content-width: clamp(60rem, 100vw - var(--sl-sidebar-width) - 14rem, 86rem); }
 html:not([data-has-toc]) .content-panel + .content-panel { border-top: 0; padding-top: 0; }
 
 /* ---- Wide screens ---- */
 
-/* The site is never wider than its frame. What a window has beyond it is shared by both sides, so the menu, the text and
-   the headings stay together in the middle. The menu's own colour still reaches the edge of the window. */
-:root { --owl-frame: 88rem; --owl-side: 0rem; }
-@media (min-width: 88rem) {
-  :root { --owl-side: calc((100vw - var(--owl-frame)) / 2); }
+/* Three panes that fill the window, as in the app: the menu at one edge, the headings of the page at the other, both on
+   the ground of a side panel, and the text between them. Beyond 1600 px everything grows a little, and the text gets
+   wider, so that a large screen is used and not left empty. */
+@media (min-width: 100rem) {
+  html { font-size: clamp(100%, 100% + (100vw - 1600px) / 240, 118.75%); }
 }
+@media (min-width: 72rem) {
+  :root[data-has-toc] { --sl-content-width: clamp(46rem, 46rem + (100vw - 90rem) * 0.36, 62rem); }
+  .right-sidebar-container { width: var(--sl-sidebar-width) !important; }
+  .right-sidebar { width: var(--sl-sidebar-width) !important; background: var(--sl-color-bg-sidebar); }
+  .right-sidebar-panel .sl-container { width: auto !important; max-width: none !important; }
+  .sl-markdown-content table:not(.not-content *) { display: table; width: 100%; }
+  [data-has-sidebar][data-has-toc] .main-pane { --sl-content-margin-inline: auto !important; width: calc(100% - var(--sl-sidebar-width)) !important; }
+}
+/* The menu folded away with the button in the bar. The tool sets the same value with two attributes
+   ([data-has-sidebar] and one of its own), so ours names one more. */
 @media (min-width: 50rem) {
-  /* The tool sets the same value with two attributes ([data-has-sidebar] and one of its own), so ours names one more. */
-  :root[data-has-sidebar][data-theme] { --sl-content-inline-start: calc(var(--owl-side) + var(--sl-sidebar-width)); }
-  /* Folded away with the button in the bar. */
-  :root[data-has-sidebar][data-theme][data-menu='closed'] { --sl-content-inline-start: var(--owl-side); }
+  :root[data-has-sidebar][data-theme][data-menu='closed'] { --sl-content-inline-start: 0rem; }
   [data-menu='closed'] .sidebar-pane { display: none; }
-  .page > .header { padding-inline: calc(var(--owl-side) + var(--sl-nav-pad-x)); }
-  .sidebar-pane { width: calc(var(--owl-side) + var(--sl-sidebar-width)); padding-inline-start: var(--owl-side); }
-  .main-frame { padding-inline-end: var(--owl-side); }
+}
+@media (min-width: 72rem) {
+  /* The room of the menu goes to the text. */
+  :root[data-has-toc][data-menu='closed'] { --sl-content-width: clamp(46rem, (100vw - var(--sl-sidebar-width)) * 0.72, 70rem); }
+  html[data-menu='closed']:not([data-has-toc]) { --sl-content-width: clamp(60rem, 100vw - 14rem, 100rem); }
 }
 /* Thin bars, so the menu and the page read as one surface. */
 .sidebar-pane, .right-sidebar { scrollbar-width: thin; scrollbar-color: var(--sl-color-gray-5) transparent; }
@@ -112,6 +121,8 @@ kbd { direction: ltr; unicode-bidi: isolate; }
 }
 
 /* The copy button lay over the command on a touch screen. Its own column keeps both readable. */
+/* No part of a command keeps its box wider than the page, also when a page is enlarged to 400%. */
+.expressive-code pre.wrap .ec-line .code { min-width: 0; }
 @media (hover: none) {
   .expressive-code .frame pre .ec-line .code { padding-inline-end: 3.75rem; }
   .expressive-code .copy button { opacity: 1; background: var(--sl-color-gray-6); }

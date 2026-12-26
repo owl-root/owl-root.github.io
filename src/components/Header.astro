@@ -67,6 +67,12 @@ const { hasSidebar } = Astro.locals.starlightRoute;
   @media (min-width: 50rem) {
     .bar { grid-template-columns: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x)) minmax(0, 1fr) auto; gap: 1.5rem; }
     .search { justify-content: flex-start; }
-    .choices { display: flex; align-items: center; gap: 1.25rem; }
+    .choices { display: flex; align-items: center; justify-content: flex-end; gap: 1.25rem; }
+  }
+  /* The search stands over the text, between the two panes, as in the app. */
+  @media (min-width: 72rem) {
+    .bar { grid-template-columns: calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x)) minmax(0, 1fr) minmax(calc(var(--sl-sidebar-width) - var(--sl-nav-pad-x)), auto); }
+    .search { justify-content: center; }
+    .search :global(button[data-open-modal]) { max-width: 30rem; width: 30rem; }
   }
 </style>
