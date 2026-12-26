@@ -1,5 +1,6 @@
 ---
-// The menu: the first page, then the sections with a picture each. The same on every page.
+// The menu: the first page, then the sections with a picture each. The section of the open page is unfolded, and what
+// the reader unfolds stays so on the next page (Starlight keeps it).
 import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
 import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
 import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
@@ -15,9 +16,10 @@ const [first, ...groups] = sidebar;
     )}
     {groups.map((g, i) => g.type === 'group' && (
       <li>
-        <details open>
+        <details open={g.entries.some((e) => e.type === 'link' && e.isCurrent) || (first?.type === 'link' && first.isCurrent && i < 2)}>
           <summary><Icon name={sections[i].id} /><span>{g.label}</span><Icon name="next" size={16} /></summary>
           <SidebarRestorePoint />
+          {g.entries.some((e) => e.type === 'link' && e.isCurrent) && <script is:inline>document.currentScript.closest('details').open = true;</script>}
           <ul>
             {g.entries.map((e) => e.type === 'link' && (
               <li><a href={e.href} aria-current={e.isCurrent ? 'page' : undefined}>{e.label}</a></li>

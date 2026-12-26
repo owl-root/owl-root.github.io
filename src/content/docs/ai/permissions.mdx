@@ -1,0 +1,41 @@
+---
+title: What an AI app may do
+description: Every group of permissions, and what asks you each time.
+editions: both
+version: 0.1.0-beta.76
+---
+
+Each paired app has its own answer for each group: not allowed, ask, or allowed. A group that is not allowed is not even offered to the app.
+
+| Group | What it covers | For a new app |
+| --- | --- | --- |
+| **Library** | Browse and search sections, tools, commands and recipes | Allowed |
+| **Organizing** | Add, change and delete tools, commands and recipes, and manage favorites | Asks |
+| **Packs and extensions** | Propose packs to install, and try an extension that is being written | Asks |
+| **Controlling the app** | Menus, pages, terminals and the built-in browser | Asks |
+| **Placing in the terminal** | Write a command into your terminal without running it | Asks |
+| **Running commands** | Run commands in Kali in a terminal of its own, and read what they print | Asks |
+| **Reading results** | Read what your terminals show, and the findings of a scan without passwords | Asks |
+| **Smart automation** | Choose the depth and strategies, start, stop, and approve steps | Asks |
+| **Reading files** | Browse folders, find files and read text files in Kali | Asks |
+| **Changing files** | Create, edit, copy, move and rename files, and move them to the trash | Asks |
+
+## What asks every time
+
+Even with full control, the app asks you before:
+
+- a change of the scope, the start of a scan, and the approval of a step;
+- a command whose target is unclear, or can not be compared with your scope;
+- a change to a file that starts by itself or holds secrets, such as `.zshrc`.
+
+## What is never possible
+
+- A flooding tool, or one that puts a service out of action, never runs.
+- An AI app does not install a pack or an extension by itself. You see every command in it and decide.
+- If a program asks for a password, you type it. It does not reach the AI app.
+
+:::note
+What an app may read here also reaches the company that runs the AI. Decide by the content of your work, not only by the action.
+:::
+
+The audit log of automation records the requests of AI apps beside the steps of your scans.

@@ -1,0 +1,55 @@
+---
+title: Connect an AI app
+description: Let Claude, Cursor, Codex or another app work with OWL ROOT, within limits you set.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+An AI app on your computer can look through the library, propose commands and read results in OWL ROOT. It connects through MCP, a common way for such apps to use other programs. It is off until you turn it on, and each app must be paired first.
+
+<Clip name="ai-ask" what="An AI app asks to read a note and then to place a command in the terminal. Each request waits for an answer, and the command runs only after Enter." />
+
+## Pair an app
+
+<Steps>
+
+1. Open **Settings**, then **MCP**, and choose **Turn on**. Read what the app tells you first.
+
+2. Under **Pair an app**, choose yours, then choose **Pair**.
+
+3. Copy the text that appears, and do what the line above it says. For some apps it is a command to run, for others a text for their settings file.
+
+4. Start the AI app again. When it connects, its entry here says **Connected**.
+
+</Steps>
+
+:::caution
+The pairing text holds a secret key. It is shown only here, and only until the app connects. Do not send it to anyone. If it got out, choose **Unpair** and pair again.
+:::
+
+## Set what it may do
+
+<Clip name="ai-rights" what="In the settings of a paired app, a group of permissions is refused and then set to ask first." />
+
+Choose a starting point under **Ready-made permissions**, then change any group:
+
+- **Read only** lets it look through the library, and asks before it reads results or files.
+- **Ask first** is the setting for a new app. Everything but the library asks you.
+- **Full control** asks far less. Choose it only for an app and a task you know well.
+
+[What an AI app may do](/ai/permissions/) explains every group, and what asks each time whatever you allowed.
+
+## Answer a request
+
+A request shows the exact command or file, and the reason as the app wrote it. The reason is the app's word, so read the command itself. **Later** leaves it waiting, and the bar at the bottom counts what waits for you.
+
+## Stop it
+
+**Unpair** ends the connection of one app at once and cancels its requests. **Turn off** does that for all of them. While a command of an AI app runs, its terminal is visible and has a **Stop** button.
+
+:::note
+An AI app has tools of its own, and may run commands on your computer without passing through OWL ROOT. Set its permissions there as well.
+:::

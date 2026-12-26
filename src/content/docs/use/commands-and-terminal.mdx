@@ -5,13 +5,17 @@ editions: both
 version: 0.1.0-beta.76
 ---
 
+import Clip from '../../../components/Clip.astro';
 import { Steps } from '@astrojs/starlight/components';
 
 OWL ROOT writes a command from the library into the terminal, and you press Enter. Until then nothing runs, so you can read or change the line first.
 
+<Clip name="tools" what="Nmap is chosen from the list of tools, the target 127.0.0.1 is typed, the command is inserted into the terminal, and it runs after Enter." />
+
 ## Find a command
 
 - **By words.** Press Ctrl+Shift+K and type a task, a tool or an option. Search works in English and Arabic.
+- **By task.** [Recipes](/use/recipes/) hold the commands of a whole task, in order.
 - **By tool.** In the bar at the left edge, choose **Tools**, then a tool. The **Command panel** holds all its commands in groups. Ctrl+Shift+J shows and hides the panel.
 
 A star on a tool or a command keeps it among your favorites.
@@ -29,6 +33,12 @@ A star on a tool or a command keeps it among your favorites.
 4. Read the line in the terminal, then press Enter.
 
 </Steps>
+
+## Learn what a tool does
+
+**Learn**, on the page of a tool, opens a lesson about it: what it is for, when to use it, and examples with their output explained. The **Academy**, on the first page, lists all lessons.
+
+<Clip name="learn" what="The lesson about Nmap opens: what it is, when to use it, a legal note, and examples with their output." />
 
 ## If something is missing
 

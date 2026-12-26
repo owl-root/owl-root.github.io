@@ -1,0 +1,38 @@
+---
+title: Read the attack map
+description: See how hosts, services and findings hang together.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+
+The map draws the findings of a scan as they arrive: each target, the services on it, and what was found on each service.
+
+<Clip name="map" what="The map changes from one view to another, and the view in three dimensions is turned with the mouse." />
+
+## Choose a view
+
+| View | Good for |
+| --- | --- |
+| **Tree** | Reading the details |
+| **Rings** | One target and everything around it |
+| **3D** | An overview of many targets |
+| **Port table** | Comparing many targets |
+
+The colors show the risk. To see the kind of each item instead, choose **Colours by kind**.
+
+## Move around
+
+- Drag to move the map, and hold Ctrl with the mouse wheel to zoom. In the 3D view, dragging turns it, and dragging with Shift moves it.
+- **Search the map** finds a host, a port or a path.
+- **Fit the whole map** brings everything back into view, and **Fill the window** gives the map all the space. Esc ends that.
+- With the keyboard, the arrow keys turn the 3D view, and + and - zoom.
+
+## Go on from an item
+
+Choose an item to see what is known about it. For a service with a known version, the panel lists published weaknesses that may fit, and says how exactly each one matches. It also suggests next steps.
+
+:::note
+Nothing runs from the map. A command goes into the terminal, where you read it first. A match by version alone is a hint, so check it before you report it.
+:::

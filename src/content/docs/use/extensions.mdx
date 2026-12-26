@@ -1,0 +1,49 @@
+---
+title: Add packs and extensions
+description: Install tools, recipes and themes that others made, and know who checked them.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**Extensions**, in the bar at the left edge, holds everything you can add to the app. There are two kinds:
+
+- **A pack** holds data only: tools with their commands, recipes, themes, and readers that turn output into tables. A pack never runs a command by itself.
+- **An extension with code** brings a small program. This kind is experimental and off until you turn it on. It runs in [a box of its own](/trust/extension-box/).
+
+![The menu under the three dots of the section of extensions: install from a file, export your tools as a pack, show early packs, and safe mode.](../../../assets/en/ext.png)
+
+## Install a pack
+
+<Steps>
+
+1. Open **Extensions**, then **Store**. The list comes from the team, and the app contacts the store only while you use this section, or once a day if an extension with code is installed.
+
+2. Choose a pack. Its page shows every command and recipe in it.
+
+3. Read them, then choose **Install**.
+
+</Steps>
+
+To install a file you were given, choose **Install from file** from the three dots. Its page opens in the same way.
+
+## What the marks mean
+
+| Mark | Meaning |
+| --- | --- |
+| **Reviewed by the team** | The team read exactly this file. A changed copy loses the mark |
+| **Not reviewed** | Nobody of the team read it. Read every command yourself |
+| **Stable**, **Beta**, **Early** | How finished it is. Early packs stay hidden until you ask for them |
+
+:::caution
+A pack does not run anything, but you will run its commands. Install a file only from someone you trust.
+:::
+
+## Turn it off, or remove it
+
+**Disable** keeps a pack and hides what it added. **Remove** deletes it with everything it added. If something looks wrong after an install, **Safe mode**, under the three dots, pauses all of them at once and keeps your choices.
+
+## Share your own tools
+
+**Export my tools as a pack** writes the tools, commands and recipes you added to one file. Someone else installs it with **Install from file**.

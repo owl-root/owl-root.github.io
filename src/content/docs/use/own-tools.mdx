@@ -1,0 +1,45 @@
+---
+title: Add your own tools and commands
+description: Put what the library lacks beside what it has.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+The library is yours to change. Add a tool it does not have, add a command to a tool it has, or change the words of any command.
+
+<Clip name="add-tool" what="The window for a new tool is filled in: its name, its program, one command and its note. After saving, the tool stands in the list with its own icon." />
+
+## Add a tool
+
+<Steps>
+
+1. Open **Tools**, then choose **Add a tool** at the top of the list.
+
+2. Write its name, and the word that starts it in the terminal. **Pick from installed** lists what your Kali already has. If the program is installed, its icon appears.
+
+3. Choose the path it belongs to. A path is a heading in the list of tools.
+
+4. Add its commands, each with a short note. Write `{TARGET}` where the target belongs, and `{WORDLIST}` where a word list belongs.
+
+5. Choose **Save**.
+
+</Steps>
+
+## Add or change a command
+
+- **New command**, in the **Command panel**, adds one to the open tool.
+- **Edit**, on a card, changes a command or its note. **Restore original** brings back the text of the library.
+- A command you deleted returns with **Restore deleted**.
+
+## Make the list your own
+
+- **Add a path** makes a heading of your own, for one job or one lab.
+- A star keeps a tool or a command among your **Favorites**. Drag favorites to put them in order.
+- **Sort tools** arranges the list by what you use most.
+
+<Clip name="favorites" what="Three tools get a star in the list, and the section of favorites shows them together." />
+
+An update of the app never changes what you added. Your edits are kept beside the library, not inside it. To give your tools to someone else, [export them as a pack](/use/extensions/).

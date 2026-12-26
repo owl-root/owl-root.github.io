@@ -1,0 +1,56 @@
+---
+title: Scan through a proxy or a VPN
+description: Send the web steps of a scan another way, and know which do not follow.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Some tests must come from an address that the client has allowed. Both ways are in **Settings**, under **Network**, and serve smart automation.
+
+![The network section of Settings: adding a proxy, and importing a VPN configuration.](../../../assets/en/network.png)
+
+## Add a proxy
+
+<Steps>
+
+1. Under **Proxy**, choose **Add a proxy**.
+
+2. Fill in its type, host and port. Add a username and a password if it needs them.
+
+3. Choose **Test**. The app shows the address that sites see through it.
+
+4. In the scan settings, open **Connection** and choose the proxy.
+
+</Steps>
+
+:::caution
+Not every tool can go through a proxy. Nmap and ZAP, for example, connect directly. Each such step says so before it runs. If your own address must not appear at all, a proxy is not enough.
+:::
+
+## If the target blocks the scan
+
+Choose in **Connection** what happens then:
+
+- **Slow down and continue**
+- **Pause until I decide**
+- **Move to the next proxy and continue**
+
+Being blocked can mean that the owner does not want the scan. If you are not sure, pause and ask.
+
+## Connect a VPN
+
+<Steps>
+
+1. Get an OpenVPN file from your provider or from your client.
+
+2. Under **VPN**, choose **Import config**, and paste its contents.
+
+3. Choose **Connect**. The app shows the address you appear with.
+
+</Steps>
+
+The VPN runs inside Kali and carries the traffic of Kali. It needs administrator rights there. The app refuses a file whose options could start other programs.
+
+Passwords of proxies are kept in the secure store of Windows. On Kali they are in a file that only your account can read. A VPN file and its password stay inside Kali, where only the administrator can read them.

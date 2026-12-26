@@ -1,0 +1,39 @@
+---
+title: Work with several terminals
+description: Split a terminal, move between its parts and keep a long output.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+
+Some work needs two terminals side by side: a server in one, and the tool that speaks to it in the other.
+
+<Clip name="split" what="A terminal is split into two. A small practice server starts at the right, and a check at the left changes from closed to open." />
+
+## Split a terminal
+
+| To do this | Press |
+| --- | --- |
+| Open a new terminal | Ctrl+Shift+T |
+| Split to the right | Ctrl+Shift+D |
+| Split down | Ctrl+Shift+E |
+| Go to the next part | Ctrl+Shift+N |
+| Give one part the whole space, and back | Ctrl+Shift+M |
+| Close the terminal | Ctrl+Shift+W |
+
+The same actions are above the terminal and in its right-click menu. Drag the line between two parts to change their size, and double-click it to make them equal.
+
+## Copy and paste
+
+- Ctrl+Shift+C copies the selected text, and Ctrl+Shift+V pastes.
+- If a paste of several lines would run each line at once, the app shows the text first and waits for your answer.
+
+## Keep what a command printed
+
+- **Organize output** turns the results of known tools into tables, with a search over them. **Copy all as Markdown** and **Save a Markdown report** take them out of the app.
+- **Full output record** holds the lines that scrolled away, and saves them to a file.
+
+## Change its look
+
+**Settings**, under **Terminal**, has the font, its size, the shape of the cursor, and the number of lines each terminal shows. The colors follow the theme of the app.

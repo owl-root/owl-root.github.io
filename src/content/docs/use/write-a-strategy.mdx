@@ -1,0 +1,48 @@
+---
+title: Write a strategy
+description: Teach automation a step of your own, and when to run it.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+A strategy tells [smart automation](/use/scan/) what to run and what starts it. The ones that come with the app cover common services. Write your own for what they leave out.
+
+<Clip name="strategies" what="The form of a strategy in the tab of strategies: its name, when it starts, its steps and their command." />
+
+## Begin from a ready one
+
+<Steps>
+
+1. In **Smart automation**, open the **Strategies** tab.
+
+2. Choose **Copy to edit** on a strategy that resembles what you need, or choose **New strategy**.
+
+3. Give it a name and a description.
+
+4. In **Starts when**, choose what sets it off: the start of the run, or the discovery of a host, a service, a web address or a vulnerability. For a service, name its ports or its name.
+
+5. Write the command of each step. Under **Starts when**, the app lists the values you can use, such as `{TARGET}`. Each value becomes exactly one argument, so a name that a scan discovers can not add options.
+
+6. Set the risk level and a time limit, then choose **Save**.
+
+</Steps>
+
+## Try it before it runs
+
+**Dry run** lists the steps the run would start with for your scope. It sends nothing.
+
+## What the app decides, not the strategy
+
+- The higher risk level wins. If you mark a step as safe and its program guesses passwords, the step is treated as dangerous.
+- Some programs never run in automation: shells, interpreters, programs that delete or stop things, and flooding tools.
+- A command is not run by a shell, so pipes and redirections do not work in it.
+- A strategy runs once for each target.
+
+[Strategies and risk levels](/reference/strategies/) lists all of them, and what each level may do by itself.
+
+## Share it
+
+**Export file** writes your strategies to a file, and **Import** reads one. An imported strategy can name a program you do not know: read its command before you turn it on.

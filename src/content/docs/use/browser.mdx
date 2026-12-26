@@ -1,0 +1,37 @@
+---
+title: Use the built-in browser
+description: Open a site beside your terminal, and send its files straight to Kali.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+
+The built-in browser opens pages in tabs of the same window. Its cookies, history and sign-ins are kept apart from those of the app and of your other browsers.
+
+## Open a page
+
+Type an address or a search in the box at the top right, then press Enter. A link that would open a new window becomes a tab beside its page.
+
+## Download a file into Kali
+
+<Clip name="download" what="A page of a practice lab opens, a file is downloaded, and it stands in the list of downloads with buttons to show it and to insert its path." />
+
+A download goes to the `Downloads` folder inside Kali. Nothing is opened or started by itself. The list under the page offers:
+
+- **Show in files**, which opens the folder.
+- **Insert path**, which writes the path of the file into the terminal, ready for a command.
+
+If a file with the same name is there, the new one gets a number. Eight downloads can run at a time.
+
+## Know whether a site is in your scope
+
+A shield beside the address compares the site with the scope you set in [smart automation](/use/scan/). It says whether the site is inside the scope, outside it, or that no scope is set. **Tools on this site** starts a command of the library with this address filled in. As always, it waits in the terminal for your Enter.
+
+:::caution
+Add a site to the scope only if you are authorized to test it. The shield tells you what you entered, not what you are allowed to do.
+:::
+
+## On Windows: which files a site offers
+
+Many sites offer the file that suits your system. Downloads go to Kali, so the browser tells sites that it runs on Linux. To change that, clear **Ask sites for Linux files** in the list of downloads.

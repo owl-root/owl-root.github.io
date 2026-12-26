@@ -1,0 +1,48 @@
+---
+title: Use your graphics card with hashcat
+description: Find out whether your card works, and turn it on.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+hashcat tests password hashes, and a graphics card does that far more quickly. Whether yours works is decided by its maker and its driver, so the app checks with hashcat itself.
+
+<Clip name="gpu" what="hashcat measures its speed at the left, and the use of the graphics card rises to its limit at the right." />
+
+## On Windows
+
+Setup turns the card on for you when it can. To check, or to do it later:
+
+<Steps>
+
+1. Open **Settings**, then **Kali system**, and find **Cracking hashes on the graphics card**.
+
+2. Read what stands beside your card.
+
+3. If it says **Not turned on**, choose **Turn on**. The app downloads the libraries of the maker, up to 90 MB.
+
+</Steps>
+
+| Maker | What it needs |
+| --- | --- |
+| NVIDIA | A driver on Windows that supports CUDA 12.4 or later |
+| AMD | Windows 11, and a card that AMD supports inside WSL |
+| Intel | The graphics of an 11th generation processor, or later |
+
+The app keeps the libraries only if hashcat then sees the card. Otherwise it removes them, and hashcat runs on the processor.
+
+:::note
+NVIDIA was tried on a real card. For AMD and Intel, the libraries were tried without a card of theirs, so their result is less certain.
+:::
+
+## On Kali Linux
+
+A driver changes the whole system and can stop the screen from starting. So the app installs nothing here. **Insert the driver command** writes the command into the terminal, and you decide. Restart the computer afterwards.
+
+## If the card is not used
+
+- Update the driver of the card from its maker, then choose **Check again**.
+- Install hashcat first, if the app says that it is missing.

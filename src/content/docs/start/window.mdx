@@ -1,0 +1,36 @@
+---
+title: A tour of the window
+description: What each part of the window is for, and where to find the rest.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+
+The window has five parts. Each one opens and closes by itself, so you can keep only what you work with.
+
+![The window of OWL ROOT: the bar at the left edge, the list of tools beside it, an open page in the middle and the terminal under it.](../../../assets/en/window.png)
+
+| Part | What it holds |
+| --- | --- |
+| The bar at the left edge | Home, **Tools**, **Playbooks**, **Favorites**, **Files**, **Smart automation** and **Extensions**. At its foot: a report to the team, and **Settings** |
+| The panel beside it | The list of the section you chose. Choose the same picture again to hide it |
+| The middle | What you opened, each in a tab: a tool, a file, a page of the browser, a scan |
+| **Terminal panel** | Your Kali terminals. Drag its upper edge to change its height |
+| **Command panel**, at the right | Every command of the open tool, and the **Builder** |
+
+## Find anything from one place
+
+The box at the top searches commands, tasks and the actions of the app. Press Ctrl+Shift+K, type what you want to do, and choose with the arrow keys. Enter inserts a command into the terminal, where it waits for you.
+
+<Clip name="find" what="The search box opens, the words open ports are typed, and the chosen command appears in the terminal." />
+
+## Go back, and take back
+
+- **Tabs.** Close a tab with its cross. The notice that appears offers to open it again, and so does the **File** menu.
+- **Back and forward.** The two arrows at the top move between the pages you visited, as in a browser. Alt with the arrow keys does the same.
+- **Take back.** Ctrl+Shift+Y takes back the last thing you closed or removed.
+
+## Start where you stopped
+
+At launch, the app opens the pages and terminals of last time. The terminals are new sessions: no command runs again. To start with an empty window, turn off **Open the last terminals and pages again at launch** in **Settings**, under **Terminal**.

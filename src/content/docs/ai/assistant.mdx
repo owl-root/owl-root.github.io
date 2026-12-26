@@ -1,0 +1,45 @@
+---
+title: Use the built-in assistant
+description: Ask about your findings with your own key, and see what is sent.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+The assistant explains findings, suggests next steps and drafts text for a report. It is off until you turn it on, and it works with an account of yours at an AI provider.
+
+![The AI section of Settings: the provider, the model, the key, and what is left out of a request.](../../../assets/en/ai.png)
+
+## Turn it on
+
+<Steps>
+
+1. Open **Settings**, then **AI**, and choose **Enable**.
+
+2. Choose a provider: Anthropic Claude, OpenAI, Google Gemini, or a **Compatible server** of your own.
+
+3. Paste your API key and choose **Save key**. Then choose **Test connection**.
+
+4. Set a **Monthly limit (USD)**. The assistant stops when it is reached. The provider bills your account for what you use.
+
+</Steps>
+
+## Ask it something
+
+Choose **Assistant** at the top of smart automation. Ready questions stand above the field, such as **What are the next steps?** and **Is this a false positive?**. It can also draft a strategy from a description, and you review it before you save.
+
+## What it can not do
+
+The assistant never runs a command. A step it proposes joins the scan like any other: it passes the comparison with your scope, waits for your approval and is written to the audit log under the assistant's name.
+
+## What is sent
+
+- Passwords, hashes and sign-in details are always left out.
+- Addresses and host names become codes such as `HOST-1`. You can turn this off.
+- Before each request, the app shows what will be sent and asks you. You can turn this off too.
+- The raw output of tools is not sent, unless you allow it.
+
+:::caution
+What is sent goes to the provider you chose, under its terms. If your contract forbids passing on a client's data, leave the assistant off for that work, or use a server of your own.
+:::

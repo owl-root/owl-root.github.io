@@ -1,0 +1,52 @@
+---
+title: Where your data is kept
+description: Which folder holds what, what to copy, and what to leave alone.
+editions: both
+version: 0.1.0-beta.76
+---
+
+Everything stays on your computer. OWL ROOT has no account and keeps nothing of yours on a server, apart from a report that you send to the team yourself.
+
+## The folder of the app
+
+| System | Folder |
+| --- | --- |
+| Windows | `%APPDATA%\com.nightroot.app` |
+| Kali Linux | `~/.config/com.nightroot.app` |
+
+| File or folder | What it holds |
+| --- | --- |
+| `userdata.json` | Your favorites, your edits, and your own tools and recipes |
+| `automation/` | The scan of now and those before it, your strategies, and the audit log |
+| `packs/`, `extensions/` | What you installed from the store or from a file |
+| `mcp.json` | The AI apps you paired. It holds fingerprints of the keys, not the keys |
+| `themes.json` | The themes you made |
+
+The theme, the language, the shortcuts and the list of open pages are kept in the storage of the window itself.
+
+## In Kali
+
+| Place | What it holds |
+| --- | --- |
+| Your home folder | Your files, the reports you saved, and `Downloads` |
+| `~/.nightroot` | Working files of scans and of programs with a window |
+
+## Passwords and keys
+
+| Secret | On Windows | On Kali Linux |
+| --- | --- | --- |
+| Keys of AI providers, passwords of proxies | Windows Credential Manager | A file that only your account can read |
+| The VPN file and its password | Inside Kali, for the administrator only | The same |
+| Your Kali password | Not kept by the app | Not kept by the app |
+
+:::note
+A file that only your account can read is not encrypted. Someone who signs in as you, or who takes the drive out of the computer, can read it. Encrypt the drive if that matters to you.
+:::
+
+## Keep a copy
+
+Close OWL ROOT, then copy its whole folder. To move your tools and recipes alone, [export them](/use/extensions/) instead. Do not copy the folder to someone else: the results of your scans are in it.
+
+## Delete it
+
+[Update or remove OWL ROOT](/install/update-and-remove/) says what a removal leaves behind, and how to delete that too.

@@ -5,9 +5,12 @@ editions: both
 version: 0.1.0-beta.76
 ---
 
+import Clip from '../../../components/Clip.astro';
 import { Steps } from '@astrojs/starlight/components';
 
 Smart automation runs a series of tools against one scope and lets each result decide what comes next. It finds hosts, services, web pages and possible vulnerabilities, and gathers them in one place.
+
+<Clip name="scan" what="The target is this computer, the fast depth is chosen, the permission is confirmed, and the steps of the scan run one after the other." />
 
 :::caution
 Have written permission before you start. A scan sends real traffic to the target, and some targets react badly to it.
@@ -66,8 +69,8 @@ Subdomain discovery is on at first. It asks public services about your target, s
 
 ## Read the results
 
-- **Findings** lists what was found, with its severity.
-- **Map** shows how the findings belong together.
+- **Findings** lists what was found, with its severity. See [Read results and write a report](/use/results-and-reports/).
+- **Map** shows how the findings belong together. See [Read the attack map](/use/attack-map/).
 - **Reports** makes a report from them.
 - **Audit log** records every step that started, asked, was refused or was blocked.
 

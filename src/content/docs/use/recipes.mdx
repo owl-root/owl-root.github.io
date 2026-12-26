@@ -1,0 +1,49 @@
+---
+title: Work with recipes
+description: Follow a series of commands step by step, or write your own.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+A recipe is a series of commands for one task, in the order a professional would run them. Each step says what it does and why it comes there. You insert the steps one at a time, so you see each result before the next.
+
+<Clip name="recipes" what="The section of recipes opens, and the recipe for a full server scan shows its four steps, each with its command." />
+
+## Follow a recipe
+
+<Steps>
+
+1. In the bar at the left edge, choose **Playbooks**, then a recipe.
+
+2. Set the target once. Every step that needs it uses it.
+
+3. Choose the button beside the first step. Its command goes into the terminal.
+
+4. Press Enter, read the result, then take the next step.
+
+</Steps>
+
+## Write your own
+
+<Steps>
+
+1. Choose **New recipe**. To begin from a ready one, choose **Make an editable copy** on it instead.
+
+2. Give it a title and a description.
+
+3. Add the steps. Write `{TARGET}` where the target belongs. Drag a step to move it.
+
+4. Choose **Save**. It appears under your recipes.
+
+</Steps>
+
+## Share recipes
+
+**Export** writes the recipes you pick to a file, and **Import** reads such a file. An import shows every command before anything is added, and refuses a command with a line break or hidden characters. Importing runs nothing.
+
+:::note
+A recipe is not automation. It never moves to the next step by itself. For steps that follow from what was found, use [smart automation](/use/scan/).
+:::

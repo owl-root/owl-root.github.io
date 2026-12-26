@@ -1,0 +1,52 @@
+---
+title: Look after Kali on Windows
+description: Update it, change its password and user name, and watch its size.
+editions: windows
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+On Windows, OWL ROOT brings a Kali of its own. These settings look after it without commands. They are in **Settings**, under **Kali system**.
+
+## Update Kali
+
+The app checks every 12 hours, and says on the first page when packages are waiting.
+
+<Steps>
+
+1. Under **Kali updates**, choose **Update now**.
+
+2. Go on working. The progress stands in the bar at the bottom.
+
+3. Do not close the app before it ends.
+
+</Steps>
+
+To see everything it does, choose **Insert the update command into the terminal** instead, and run it there. OWL ROOT itself is updated apart from Kali, under **Updates**.
+
+## Change the password
+
+Under **Kali password (sudo)**, enter the current password and the new one twice. This is the password that `sudo` asks for. It is not your Windows password.
+
+## Change the user name
+
+Under **Kali user**, enter a new name. All terminals close, Kali restarts, and the home folder moves with everything in it. Save your work in Kali first.
+
+## Watch the size
+
+Kali lives in one large file on your drive. **Diagnostics**, in **Settings**, shows its length and the space that is left.
+
+That file grows when you add tools, and it does not shrink by itself when you delete something inside Kali. This command removes the packages that `apt` has already installed from its store, so that new files can use the space:
+
+```bash
+sudo apt clean
+```
+
+## Keep a copy
+
+Before a large change, copy what matters out of Kali. This command, in PowerShell, writes the whole of it to one file. Choose a drive with enough space, and close OWL ROOT first.
+
+```powershell
+wsl --export NightRoot-Kali D:\owl-root-kali.tar
+```

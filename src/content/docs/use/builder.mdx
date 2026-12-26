@@ -1,0 +1,41 @@
+---
+title: Build a command from its options
+description: Pick options by what they do, and let the app write the line.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+The builder writes a command for you. You choose what it should do, and it puts the options in the right order. It suits a tool you do not know well yet.
+
+<Clip name="builder" what="Options of Nmap are ticked one after the other, the command grows above them, and it is inserted into the terminal." />
+
+## Build a command
+
+<Steps>
+
+1. Choose a tool from **Tools**, then open the **Command panel** with Ctrl+Shift+J.
+
+2. Choose **Builder**.
+
+3. Tick the options you want. Each one says what it does. To find one quickly, type its name or its meaning in **Find an option…**.
+
+4. Fill in the inputs, such as the target.
+
+5. Choose **Insert**. The line waits in the terminal until you press Enter.
+
+</Steps>
+
+If two options do not go together, or one needs another, the builder says so. An option marked **root** needs administrator rights, and the builder then adds `sudo` in front.
+
+**Save to my commands** keeps the line in the library, under the same tool.
+
+## Read a command you were given
+
+**Explain a command** does the opposite. Paste a line that starts with the open tool, and every part of it gets its meaning. An option that the library does not know is marked, so you know what to look up.
+
+:::caution
+Explaining a line does not run it. Read a command from someone else fully before you run it, above all one that starts with `sudo`.
+:::

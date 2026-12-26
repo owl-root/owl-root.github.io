@@ -5,8 +5,7 @@ export const home = {
     windows: 'Install on Windows',
     kali: 'Install on Kali Linux',
     rule: 'Use OWL ROOT only on systems you own or have written permission to test.',
-    alt: 'The main window of OWL ROOT: the list of tools at the left, and an Nmap command with its target and its option explained.',
-    card: 'The card of an Nmap command: its target, the finished command and the meaning of its option.',
+    alt: 'The app at work: Nmap is chosen from the list of tools, its target is typed, and its command is inserted into the terminal and runs after Enter.',
     version: ['These pages describe version', '.'],
   },
   ar: {
@@ -14,8 +13,7 @@ export const home = {
     windows: 'التثبيت على ويندوز',
     kali: 'التثبيت على كالي لينكس',
     rule: 'استخدم OWL ROOT على الأنظمة التي تملكها أو لديك إذن مكتوب بفحصها فقط.',
-    alt: 'نافذة OWL ROOT الرئيسية: قائمة الأدوات في اليسار، وأمر Nmap مع هدفه وشرح خياره، ونتيجته في طرفية كالي في الأسفل.',
-    card: 'بطاقة أمر Nmap: هدفه، والأمر المكتمل، ومعنى خياره.',
+    alt: 'التطبيق في أثناء العمل: تُختار Nmap من قائمة الأدوات، ويُكتب هدفها، ثم يُدرج أمرها في الطرفية ويعمل بعد Enter.',
     version: ['تصف هذه الصفحات الإصدار', '.'],
   },
 } as const;

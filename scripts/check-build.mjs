@@ -16,7 +16,9 @@ for (const f of pages) {
   if (!h.includes('id="menu-button"')) bad.push(`${f}: no menu button`);
   if (!h.includes('rel="apple-touch-icon"') || !h.includes('property="og:image"')) bad.push(`${f}: no icon or picture for phones`);
   if (/<table(?![^>]*role="table")/.test(h)) bad.push(`${f}: a table a phone can not show`);
-  for (const m of h.matchAll(/(?:src|href)="(\/[^"#?]*\.(?:png|svg|webp|css|js|woff2))"/g)) if (!existsSync(join('dist', m[1]))) bad.push(`${f}: missing ${m[1]}`);
+  for (const m of h.matchAll(/(?:src|href|poster)="(\/[^"#?]*\.(?:png|svg|webp|css|js|woff2|mp4))"/g)) if (!existsSync(join('dist', m[1]))) bad.push(`${f}: missing ${m[1]}`);
 }
+// A clip has no sound and stays light: a reader on a phone pays for every megabyte.
+for (const f of files.filter((x) => x.endsWith('.mp4'))) { if (statSync(f).size > 700 * 1024) bad.push(`${f}: a clip over 700 KB`); if (readFileSync(f).includes('mp4a')) bad.push(`${f}: a clip with sound`); }
 if (bad.length) { console.log(bad.slice(0, 20).join('\n')); process.exit(1); }
 console.log(`${pages.length} built pages checked for phones, nothing to mend.`);

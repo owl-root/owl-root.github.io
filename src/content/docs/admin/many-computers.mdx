@@ -1,0 +1,54 @@
+---
+title: Install on many computers
+description: "Prepare a lab or a company: a silent install, and updates that you control."
+editions: windows
+version: 0.1.0-beta.76
+---
+
+This page is for whoever looks after the computers of a lab, a school or a company. You need administrator rights on each computer.
+
+## Install without questions
+
+[Check the file](/install/verify/) once, then run it with `/S` on each computer. Put the version you downloaded in the name.
+
+```powershell
+& ".\OWL-ROOT_<version>_x64-setup.exe" /S
+```
+
+OWL ROOT is installed for all users, in `C:\Program Files\OWL ROOT`. Each user keeps their own data and settings, and none can read another's.
+
+:::note
+This installs the app, not Kali. Each user prepares a Kali of their own the first time they open it, as [the install page](/install/windows/) describes. That needs WSL on the computer and several gigabytes for each user.
+:::
+
+## Decide when it updates
+
+By default a user can update the app. This policy makes the app say that a version is there, and install nothing:
+
+```powershell
+reg add "HKLM\Software\Policies\OWL ROOT" /v UpdateMode /t REG_SZ /d managed /f
+```
+
+To give the updates back to the users:
+
+```powershell
+reg delete "HKLM\Software\Policies\OWL ROOT" /v UpdateMode /f
+```
+
+The app reads this from `HKLM` only, so a user without administrator rights can not change it. You can hand it out with Group Policy. If the value is there but can not be read, the app treats it as `managed`.
+
+## Remove it
+
+Use the settings of Windows, or run the uninstaller:
+
+```powershell
+& "C:\Program Files\OWL ROOT\uninstall.exe"
+```
+
+This leaves the data of the users and their Kali where they are. [Update or remove OWL ROOT](/install/update-and-remove/) says how a user removes those too.
+
+## Before you hand it out
+
+- Read [the terms](/trust/terms/) with whoever decides in your organization.
+- Tell the users what they may test. OWL ROOT compares a scan with the scope that the user enters, and does not know what your organization allows.
+- Decide about AI apps and the assistant. Both are off until a user turns them on.

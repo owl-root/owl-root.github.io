@@ -1,0 +1,52 @@
+---
+title: Read results and write a report
+description: Sort what a scan found, mark what is wrong, and save a report.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import Clip from '../../../components/Clip.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+A scan by [smart automation](/use/scan/) collects everything in one place: the hosts, their services, the web addresses and the possible weaknesses.
+
+## Read the findings
+
+<Clip name="findings" what="The tab of findings opens, with the hosts, the services and the web addresses of a practice server." />
+
+Open the **Findings** tab. Choose a line to see its evidence, the tool that found it and when it first appeared.
+
+**Compare with** sets the scan beside an earlier one. It marks what is new, what was fixed, what came back and what is still there.
+
+## Judge each one
+
+A tool can be wrong. For each weakness:
+
+<Steps>
+
+1. Read its evidence, and check it by hand.
+
+2. If it is wrong, choose **False positive**. It leaves the count and the report.
+
+3. After it was repaired, choose **Re-check this finding**. The same step runs again for this finding alone.
+
+</Steps>
+
+## Write the report
+
+<Clip name="report-scan" what="The tab of reports opens beside the finished scan, and the report shows its counts and its table of services." />
+
+Open the **Reports** tab and choose a type:
+
+| Type | For whom |
+| --- | --- |
+| **Full technical report** | Those who will repair: every finding with its evidence and remedy |
+| **Executive summary** | Those who decide: the picture as a whole, without commands |
+| **Comparison between runs** | Those who follow progress from one scan to the next |
+| **Re-check report** | Those who want proof that a repair worked |
+
+Choose the format, HTML, Markdown or JSON, and the language of the report. Then choose **Save the report in the Kali home folder**. For a PDF, open the HTML file in a browser, print it and save it as PDF.
+
+:::caution
+Leave **Hide passwords and keys in evidence** on when the report goes to anyone else. Read the report once before you send it: what a tool printed can hold more than you expect.
+:::

@@ -24,12 +24,12 @@ for (const f of en.filter((x) => ar.includes(x))) {
   for (const k of ['editions', 'version', 'template']) if (front(a)[k] !== front(b)[k]) say(f, `${k} differs between the languages`);
 }
 // 2. Words. Exported texts (legal, releases, notices) are not rewritten here, so only names are checked in them.
-const exported = /trust\/(terms|privacy|authorized-use|trademarks-and-notices)\.md$|releases\.md$/;
+const exported = /trust\/(terms|privacy|authorized-use|trademarks-and-notices)\.md$|releases\.md$|reference\/tools\.md$/;
 const never = [[/faster than|bare metal|vmware|works with all hardware|no virtual machine/i, 'a claim we do not make'], [/guarantee|undetectable|100 ?%|مضمون|100٪/i, 'a promise we can not keep'],
   [/\b(coming soon|currently|in the future)\b|قريباً|حالياً/i, 'speaks of time'], [/\bplease\b|!(?!\[)(?=\s|$)/i, 'not our tone'], [/\b(هسه|شلون|مو|راح|اكو|شنو|لازم|وين|ليش)\b/, 'dialect'], [/\p{Extended_Pictographic}(?<!™)/u, 'an emoji']];
 for (const f of files) {
   const s = read(f), prose = s.replace(/^ *```[\s\S]*?^ *```/gm, '').replace(/^---\n[\s\S]*?\n---/, (m) => m.replace(/^\w+: /gm, ''));
-  for (const m of prose.matchAll(/\b(owl ?root|night ?root|kali ?linux)\b/gi)) if (!['OWL ROOT', 'NIGHT ROOT', 'Kali Linux', 'KALI LINUX'].includes(m[0])) say(f, `a name is misspelled: ${m[0]}`);
+  for (const m of prose.replace(/`[^`]*`/g, '').matchAll(/\b(owl ?root|night ?root|kali ?linux)\b/gi)) if (!['OWL ROOT', 'NIGHT ROOT', 'Kali Linux', 'KALI LINUX'].includes(m[0])) say(f, `a name is misspelled: ${m[0]}`);
   if (f.startsWith('ar/') && /(?<!\u2066)\b0\.1\.0-beta/.test(prose.replace(/`[^`]*`/g, '').replace(/^0\.1\.0.*$/m, ''))) say(f, 'a version number in Arabic without isolates is drawn backwards');
   if (exported.test(f)) continue;
   // Words in bold are the app's own, copied as they are.

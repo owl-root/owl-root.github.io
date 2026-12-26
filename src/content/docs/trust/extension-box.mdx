@@ -1,0 +1,40 @@
+---
+title: The box extensions run in
+description: What an extension with code can not reach, and what stays your decision.
+editions: both
+version: 0.1.0-beta.76
+---
+
+Extensions with code bring a program written by someone else. Each one runs inside Kali in an isolated box. The feature is experimental, and off until you turn it on. Packs do not need a box: they are data, and nothing in them runs.
+
+## What the box keeps away
+
+| An extension has no way to | How |
+| --- | --- |
+| Reach the network | The box has none, and a second layer refuses every connection to the outside |
+| Read your files | It sees the system's own programs, and a small folder of its own that is empty at each start |
+| Reach your Windows drives, or the other programs that are running | They are not in the box |
+| Use up your computer | It has a limit on memory and on the number of its processes |
+
+If one of these layers is missing on a computer, the extension does not start.
+
+:::note
+The box was tested in the Kali of the Windows edition. It has not been tested on an installed Kali, and nobody outside the team has reviewed it.
+:::
+
+## What it can ask for
+
+Its page lists its permissions before you install it. There are three:
+
+- To read the output of the programs it names.
+- To suggest a command, which goes into the terminal and waits for your Enter.
+- To keep a small amount of data of its own.
+
+If it works on a file, you choose that file, each time. It receives a copy.
+
+## What stays your decision
+
+- **What it says.** An extension can be wrong, or can suggest a harmful command. Read a command before you run it.
+- **Whom you trust.** The mark **Reviewed by the team** means that the team read that exact file. Without the mark, nobody of the team did.
+
+If the file of an extension changes after you agreed to it, it does not start until you agree again. **Safe mode** pauses all of them at once.
