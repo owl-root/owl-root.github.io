@@ -17,7 +17,11 @@ export default defineConfig({
         ar: { label: 'العربية', lang: 'ar', dir: 'rtl' },
       },
       customCss: ['./src/styles/fonts.css', './src/styles/owl.css'],
-      social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/amor1r00/night-root-releases' }],
+      // The team's official accounts only, never those of its members.
+      social: [
+        { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/nightroot.team/' },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/amor1r00/night-root-releases' },
+      ],
       // Before the first paint, so a folded menu does not flash open.
       head: [{ tag: 'script', content: "try{if(localStorage.getItem('owl-menu')==='closed')document.documentElement.dataset.menu='closed'}catch{}" }],
       components: {
