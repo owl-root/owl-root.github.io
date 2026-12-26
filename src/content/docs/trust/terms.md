@@ -3,7 +3,7 @@ title: Terms and license
 description: The terms and the license agreement of OWL ROOT.
 ---
 
-Version of this document: 2026-12-25. The app shows this same text before first use.
+Version of this document: 2026-12-26. The app shows this same text before first use.
 
 ## Terms of Use
 

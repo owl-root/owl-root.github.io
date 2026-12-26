@@ -7,6 +7,17 @@ tableOfContents:
 
 Each line names the edition it belongs to. Older versions are on the [releases page](https://github.com/amor1r00/night-root-releases/releases).
 
+## 0.1.0-beta.77
+
+2026-12-26
+
+- All editions: an icon at the foot of the side bar, and the first line of the Help menu, open owl-root.github.io in the built-in browser. The site explains every part of the application with short clips.
+- All editions: Settings lists the open-source software inside the application, with the full text of every license and a search.
+- All editions: the Privacy Policy names the public servers that out-of-band detection uses in a nuclei step, and the strategy editor says so beside the setting. The setting stays off until you turn it on.
+- All editions: because the policy changed, the application asks you to accept its documents again when it first starts.
+- All editions: the small window with the version number is now called Version and team.
+- Windows: the texts about the application's own Kali say that it is separate from your other Linux systems. They no longer say that it is isolated.
+
 ## 0.1.0-beta.76
 
 2026-12-25
@@ -125,11 +136,3 @@ Each line names the edition it belongs to. Older versions are on the [releases p
 - All editions: a video in full screen inside the browser no longer makes the whole window full screen.
 - All editions: closing or updating the application before it finished opening no longer keeps the last session from opening next time.
 - All editions: the Privacy Policy describes reports and the contact page, so the terms are accepted again.
-
-## 0.1.0-beta.67
-
-2026-12-24
-
-- All editions: starting a scan in Smart automation asks for a target and a scan depth only. Pointing at a depth shows what it does and its limits.
-- All editions: the scope and exclusions, approvals, proxy, VPN and wordlists are in one scan settings window. What differs from the defaults is listed before you start.
-- All editions: a scan that no active strategy fits now says so instead of ending with an empty screen.

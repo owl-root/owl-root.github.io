@@ -11,7 +11,7 @@ The names and icons of the tools in the library belong to their owners. They are
 
 ## Software inside the app
 
-OWL ROOT contains the open-source software below. Each part stays under its own license.
+OWL ROOT contains the open-source software below. Each part stays under its own license. The app shows the full text of every one: in **Settings**, open **Terms and privacy**, then **Third-party software**.
 
 ### Interface
 

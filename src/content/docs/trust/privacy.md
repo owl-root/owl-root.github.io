@@ -3,7 +3,7 @@ title: Privacy
 description: What leaves your computer, and when.
 ---
 
-Version of this document: 2026-12-25. The app shows this same text before first use.
+Version of this document: 2026-12-26. The app shows this same text before first use.
 
 ## 1\. Data stays on your device
 
@@ -24,6 +24,7 @@ OWL ROOT has no accounts and collects no telemetry or analytics. Your settings, 
 - Protection against abuse of reports: with each report or answer the relay checks, and with each report it keeps, the IP address it came from, the network and country of that address, the time, and a random number the Application makes for itself, which says nothing about you or your computer. Only the owner of the team can see them. They are deleted automatically after 90 days. The team may use them to stop a sender who causes harm, and, when a report contains a threat or appears to be a crime, may keep them longer and give them to the competent authorities or as evidence in a legal claim. They are used for nothing else. Reports sent by version 0.1.0-beta.68 did not have them kept.
 - Team contact page: when you open it, and once a day at most, the Application asks Instagram for the public pictures of the team's accounts. Instagram receives the usual technical data of a web request. If you choose an account, it opens in the built-in browser, where Instagram's own privacy policy applies.
 - The tools you run contact the targets you configure, and some ask public services about them: subdomain discovery, which is on by default, gives the name of your target to such services. That traffic is under your control and responsibility.
+- Out-of-band detection (optional, off by default): when you turn it on in a nuclei step of a strategy, the scan uses public servers run by ProjectDiscovery, the makers of nuclei. The target may send requests to them, so they can see its address, what it sends, and the address of your computer. ProjectDiscovery's own terms apply to that data.
 
 ## 3\. Secrets
 
