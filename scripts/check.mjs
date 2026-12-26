@@ -31,6 +31,7 @@ for (const f of files) {
   const s = read(f), prose = s.replace(/^ *```[\s\S]*?^ *```/gm, '').replace(/^---\n[\s\S]*?\n---/, (m) => m.replace(/^\w+: /gm, ''));
   for (const m of prose.replace(/`[^`]*`/g, '').matchAll(/\b(owl ?root|night ?root|kali ?linux)\b/gi)) if (!['OWL ROOT', 'NIGHT ROOT', 'Kali Linux', 'KALI LINUX'].includes(m[0])) say(f, `a name is misspelled: ${m[0]}`);
   if (f.startsWith('ar/') && /(?<!\u2066)\b0\.1\.0-beta/.test(prose.replace(/`[^`]*`/g, '').replace(/^0\.1\.0.*$/m, ''))) say(f, 'a version number in Arabic without isolates is drawn backwards');
+  if (f.startsWith('ar/') && /(?<!\u2066)Ctrl\+,/.test(prose)) say(f, 'Ctrl+, in Arabic without isolates is drawn backwards');
   if (exported.test(f)) continue;
   // Words in bold are the app's own, copied as they are.
   const ours = prose.replace(/\*\*.+?\*\*/g, '');

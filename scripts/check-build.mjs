@@ -19,6 +19,6 @@ for (const f of pages) {
   for (const m of h.matchAll(/(?:src|href|poster)="(\/[^"#?]*\.(?:png|svg|webp|css|js|woff2|mp4))"/g)) if (!existsSync(join('dist', m[1]))) bad.push(`${f}: missing ${m[1]}`);
 }
 // A clip has no sound and stays light: a reader on a phone pays for every megabyte.
-for (const f of files.filter((x) => x.endsWith('.mp4'))) { if (statSync(f).size > 700 * 1024) bad.push(`${f}: a clip over 700 KB`); if (readFileSync(f).includes('mp4a')) bad.push(`${f}: a clip with sound`); }
+for (const f of files.filter((x) => x.endsWith('.mp4'))) { if (statSync(f).size > 700 * 1024) bad.push(`${f}: a clip over 700 KB`); if (statSync(f).size < 20 * 1024) bad.push(`${f}: a clip with nothing in it`); if (readFileSync(f).includes('mp4a')) bad.push(`${f}: a clip with sound`); }
 if (bad.length) { console.log(bad.slice(0, 20).join('\n')); process.exit(1); }
 console.log(`${pages.length} built pages checked for phones, nothing to mend.`);

@@ -7,6 +7,18 @@ tableOfContents:
 
 Each line names the edition it belongs to. Older versions are on the [releases page](https://github.com/amor1r00/night-root-releases/releases).
 
+## 0.1.0-beta.78
+
+2026-12-26
+
+- All editions: 23 moving backdrops drawn in glowing letters, in Settings, Appearance. None is shown until you choose one, and each goes with every theme.
+- All editions: you choose how strongly a backdrop shows, whether it reacts to the mouse, whether it moves, and whether the start page keeps its usual shape over it.
+- All editions: a backdrop can also show behind the terminal, and the text stays readable in every theme and color scheme.
+- All editions: a backdrop is a still picture on battery, without a graphics card, or when the system asks for less motion, unless you choose otherwise.
+- All editions: a page in Extensions turns a picture or a 3D model into a moving backdrop, which you can use or save as a file to share. Your file stays on your computer.
+- All editions: extension packs can hold moving backdrops. They are data only and run no code. A guide for programmers is inside the application.
+- All editions: a button puts the default settings back, for one page of Settings or for all of them, and Undo takes it back.
+
 ## 0.1.0-beta.77
 
 2026-12-26
@@ -110,29 +122,3 @@ Each line names the edition it belongs to. Older versions are on the [releases p
 - All editions: library commands of hashcat, Gobuster, ffuf, dnsrecon, httpx, hashid and Ghidra are corrected for current versions of Kali, which changed their files or options.
 - All editions: up to 15 reports a day are accepted from each internet address. Reports from 0.1.0-beta.68 are accepted until 15 January 2027.
 - Windows: setup unpacks rockyou, and word lists lost during setup come back when the application starts.
-
-## 0.1.0-beta.69
-
-2026-12-24
-
-- All editions: My reports, in the report window, shows each report you sent, its state and the team's answers, and you can write back with no account.
-- All editions: the IP address, network, country and time of a report are kept for 90 days to protect the service from abuse. The report window says so before you send.
-- All editions: every tool in the library has an icon, whether it is installed or not.
-- All editions: the progress of a Kali update stays visible when Settings is closed, and closing the application during an update asks first.
-- All editions: at an interface size other than 100%, the terminal selects the text the mouse points at, and clicks in Kali's desktop applications land in the right place.
-- All editions: the right-click menu and confirmation questions open above windows instead of behind them.
-- Windows: setup brings the new Kali fully up to date, tries an interrupted download again, and is not stopped by a tool that Kali has removed.
-- Windows: a Kali whose tool icons are missing gets them back when the application starts.
-- Windows: hashcat can use supported NVIDIA, AMD and Intel graphics cards. AMD and Intel support has not been tested on real cards yet.
-- All editions: the Privacy Policy describes the answers, the data kept with a report and the graphics libraries, so the terms are accepted again.
-
-## 0.1.0-beta.68
-
-2026-12-24
-
-- All editions: report a problem, a suggestion or a vulnerability from inside the application, with pictures or a short video and no account. The flag is above Settings, and the window shows everything before it is sent.
-- All editions: a direct contact page with the official Instagram account and the support team, and a page for supporting the project by Qi Card.
-- All editions: two themes, CYBER and CODE RAIN.
-- All editions: a video in full screen inside the browser no longer makes the whole window full screen.
-- All editions: closing or updating the application before it finished opening no longer keeps the last session from opening next time.
-- All editions: the Privacy Policy describes reports and the contact page, so the terms are accepted again.

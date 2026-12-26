@@ -13,7 +13,7 @@ export const sections: Section[] = [
     about: { en: 'Find a command, build one, and make the library yours.', ar: 'اعثر على أمر، أو ركّبه، واجعل المكتبة لك.' } },
   { id: 'auto', en: 'Smart automation', ar: 'الأتمتة الذكية', pages: ['use/scan', 'use/results-and-reports', 'use/attack-map', 'use/write-a-strategy', 'use/proxy-and-vpn'],
     about: { en: 'Scans in steps, their results, and the report.', ar: 'الفحص على خطوات، ونتائجه، وتقريره.' } },
-  { id: 'tools', en: 'Files, browser and look', ar: 'الملفات والمتصفح والمظهر', pages: ['use/files-and-editor', 'use/browser', 'use/kali-programs', 'use/appearance', 'use/extensions'],
+  { id: 'tools', en: 'Files, browser and look', ar: 'الملفات والمتصفح والمظهر', pages: ['use/files-and-editor', 'use/browser', 'use/kali-programs', 'use/appearance', 'use/backdrops', 'use/extensions'],
     about: { en: 'The rest of your workspace in one window.', ar: 'بقية مساحة عملك في نافذة واحدة.' } },
   { id: 'ai', en: 'AI', ar: 'الذكاء الاصطناعي', pages: ['ai/connect-an-ai-app', 'ai/permissions', 'ai/assistant'],
     about: { en: 'Connect Claude or another app, and set its limits.', ar: 'اربط Claude أو غيره، وضع حدوده.' } },

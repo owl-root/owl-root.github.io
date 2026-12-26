@@ -1,7 +1,7 @@
 // The words of the first page, in both languages side by side, so neither is changed alone.
 export const home = {
   en: {
-    lead: 'OWL ROOT is a desktop workspace for Kali Linux. It puts a real Kali terminal beside a library of explained commands, and compares every step of a scan with the scope you set. It is a public beta.',
+    lead: 'OWL ROOT is a desktop workspace for Kali Linux. It puts a real Kali terminal beside a library of explained commands. Its smart automation compares every step with the scope you set. It is a public beta.',
     windows: 'Install on Windows',
     kali: 'Install on Kali Linux',
     rule: 'Use OWL ROOT only on systems you own or have written permission to test.',
@@ -9,7 +9,7 @@ export const home = {
     version: ['These pages describe version', '.'],
   },
   ar: {
-    lead: 'OWL ROOT مساحة عمل مكتبية لكالي لينكس. يضع طرفية كالي حقيقية بجانب مكتبة أوامر مشروحة، ويقارن كل خطوة من خطوات الفحص بالنطاق الذي تحدده. وهو إصدار تجريبي عام.',
+    lead: 'OWL ROOT مساحة عمل مكتبية لكالي لينكس. يضع طرفية كالي حقيقية بجانب مكتبة أوامر مشروحة. وتقارن الأتمتة الذكية فيه كل خطوة بالنطاق الذي تحدده. وهو إصدار تجريبي عام.',
     windows: 'التثبيت على ويندوز',
     kali: 'التثبيت على كالي لينكس',
     rule: 'استخدم OWL ROOT على الأنظمة التي تملكها أو لديك إذن مكتوب بفحصها فقط.',

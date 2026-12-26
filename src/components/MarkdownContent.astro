@@ -1,6 +1,7 @@
 ---
 // The body of a page. A table gets the name of its column beside each cell, so that a phone can show one row under
-// another instead of narrow columns. The roles keep it a table for screen readers.
+// another instead of narrow columns. The roles keep it a table for screen readers. After it come the words people search for that the page
+// does not say, for the search alone.
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 const html = (await Astro.slots.render('default')).replace(/<table([^>]*)>([\s\S]*?)<\/table>/g, (_, attrs, inside) => {
   const heads = [...inside.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').trim());
@@ -9,5 +10,6 @@ const html = (await Astro.slots.render('default')).replace(/<table([^>]*)>([\s\S
     .replace(/<tr role="row">([\s\S]*?)<\/tr>/g, (row: string) => { let i = 0; return row.replace(/<td(?=[ >])/g, () => { const name = heads[i++]; return `<td role="cell"${name && i > 1 ? ` data-name="${name}"` : ''}`; }); });
   return `<table role="table" class="cols-${heads.length}"${attrs}>${body}</table>`;
 });
+const { keywords } = Astro.locals.starlightRoute.entry.data as { keywords?: string };
 ---
-<Default><Fragment set:html={html} /></Default>
+<Default><Fragment set:html={html} />{keywords && <p hidden data-pagefind-weight="6">{keywords}</p>}</Default>

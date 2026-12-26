@@ -1,6 +1,6 @@
 ---
 // A short silent recording of the app, played while it is on the screen, like a moving picture. No sound and no writing in
-// it: the words are on the page. A reader who asked the system for less motion sees the still picture and starts it alone.
+// it: the words are on the page. The second button fills the screen with it, for a phone. A reader who asked the system for less motion sees the still picture and starts it alone.
 // Files: public/clips/<language>/<name>.mp4 and .webp (the still). `what` says in words what is seen.
 import Icon from './Icon.astro';
 interface Props { name: string; what: string; caption?: string }
@@ -12,6 +12,7 @@ const src = `/clips/${ar ? 'ar' : 'en'}/${name}`;
   <div class="frame" style={`background-image: url(${src}.webp)`}>
     <video src={`${src}.mp4`} poster={`${src}.webp`} width="1280" height="720" muted loop playsinline preload="none" aria-label={what}></video>
     <button type="button" data-play={ar ? 'تشغيل المقطع' : 'Play the clip'} data-stop={ar ? 'إيقاف المقطع' : 'Stop the clip'} aria-label={ar ? 'تشغيل المقطع' : 'Play the clip'}><Icon name="play" size={18} /><Icon name="pause" size={18} /></button>
+    <button type="button" class="larger" aria-label={ar ? 'ملء الشاشة' : 'Fill the screen'}><Icon name="larger" size={18} /></button>
   </div>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
@@ -23,10 +24,20 @@ const src = `/clips/${ar ? 'ar' : 'en'}/${name}`;
     if (!isIntersecting) v.pause(); else if (v.dataset.stopped === undefined && !calm.matches && !saver) v.play().catch(() => { /* the still stays, with the button */ });
   }), { threshold: 0.35 });
   document.querySelectorAll<HTMLElement>('.clip').forEach((clip) => {
-    const v = clip.querySelector('video')!, b = clip.querySelector('button')!;
+    const v = clip.querySelector('video')! as HTMLVideoElement & { webkitEnterFullscreen?: () => void }, [b, wide] = clip.querySelectorAll('button');
     const show = () => { clip.toggleAttribute('data-on', !v.paused); b.setAttribute('aria-label', (v.paused ? b.dataset.play : b.dataset.stop)!); };
     v.addEventListener('play', show); v.addEventListener('pause', show);
     b.addEventListener('click', () => { if (v.paused) { delete v.dataset.stopped; v.play(); } else { v.dataset.stopped = ''; v.pause(); } });
+    // A phone held upright shows the clip small: across the whole screen, and turned, its writing can be read.
+    wide.addEventListener('click', async () => {
+      v.play().catch(() => { /* the still, large */ });
+      if (!v.requestFullscreen) return v.webkitEnterFullscreen?.(); // iPhone
+      try {
+        await v.requestFullscreen();
+        await (screen.orientation as { lock?: (to: string) => Promise<void> }).lock?.('landscape');
+      } catch { /* it stays as it is held */ }
+    });
+    v.addEventListener('fullscreenchange', () => { v.controls = document.fullscreenElement === v; });
     seen.observe(v);
   });
 </script>
@@ -35,8 +46,10 @@ const src = `/clips/${ar ? 'ar' : 'en'}/${name}`;
   .frame { position: relative; overflow: hidden; border: 1px solid var(--sl-color-gray-5); border-radius: 8px; background: #181818 center / cover no-repeat; } /* the still lies under the clip, so the place is never empty while it loads */
   video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
   button { position: absolute; inset-block-end: 0.75rem; inset-inline-end: 0.75rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid rgb(255 255 255 / 0.18); border-radius: 6px; background: rgb(24 24 24 / 0.82); color: #f0f0f0; cursor: pointer; }
+  .larger { inset-inline-end: 3.75rem; }
   button :global(.icon-pause), [data-on] button :global(.icon-play) { display: none; }
   [data-on] button :global(.icon-pause) { display: block; }
+  video:fullscreen { background: #000; object-fit: contain; }
   /* While it plays the button steps back until it is wanted. */
   @media (hover: hover) { [data-on] button { opacity: 0; transition: opacity 0.15s; } [data-on]:hover button, [data-on] button:focus-visible { opacity: 1; } }
   figcaption { margin-top: 0.625rem; font-size: 0.875rem; line-height: 1.6; color: var(--sl-color-gray-3); }

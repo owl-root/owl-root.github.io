@@ -1,0 +1,73 @@
+---
+title: Moving backdrops
+description: Choose a moving scene for the start page and the terminal, or make your own from a picture or a 3D model.
+editions: both
+version: 0.1.0-beta.78
+keywords: background, backgrounds, wallpaper, animated, live, customize, appearance, terminal
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Clip from '../../../components/Clip.astro';
+
+A backdrop is a scene drawn in glowing letters behind the start page. The app shows none until you choose one, and every scene goes with every theme.
+
+## Choose a scene
+
+<Clip name="backdrops" what="The owl is behind the start page. In Settings another scene is chosen, Iraq at night, and then a calm sea." />
+
+<Steps>
+
+1. Open **Settings** with Ctrl+, and stay on **Appearance**.
+
+2. Under **Moving backdrop**, choose one of the 23 scenes. You see it at once behind the window.
+
+3. To go back to the usual page, choose **No backdrop**.
+
+</Steps>
+
+The attack map is an illustration. It does not show real attacks.
+
+## Set how it behaves
+
+These choices appear under the scenes once one is chosen.
+
+| Choice | What it does |
+| --- | --- |
+| **Strength** | How clearly the scene shows |
+| **React to the mouse** | The letters move away from the pointer, and the owl looks at it |
+| **Start page layout** | A bar below the scene, or the usual page over it |
+| **Show it behind the terminal** | The scene continues behind the terminal |
+| **Terminal text clarity** | How much the scene is dimmed behind the text. The app raises it by itself where the colors need it |
+| **Motion** | Automatic, always, or a still picture |
+
+## What it asks of your computer
+
+The backdrop rests while the window is hidden or another program is in front. With **Automatic** motion it is a still picture in three cases:
+
+- The computer has no graphics card, or draws slowly.
+- The system asks for less motion.
+- A laptop runs on its battery. In this version only the Windows edition can tell.
+
+**No backdrop** costs nothing: none of it is loaded.
+
+## Make your own
+
+<Clip name="backdrop-maker" what="A picture of a planet is drawn again in letters. Its colors are changed to the color of the theme and back, and it is added and shown on the start page." />
+
+<Steps>
+
+1. Open **Extensions**, then the three dots, then **Make a moving backdrop**.
+
+2. Choose a picture (PNG, JPG, WebP, GIF, BMP) or a 3D model (OBJ, STL, GLB). The app reads it on your computer and sends it nowhere.
+
+3. Change the detail, the colors, the motion and the place, and watch the preview.
+
+4. Write a name, then choose **Add and use it**.
+
+</Steps>
+
+## Share one
+
+**Save a file to share** writes the backdrop to one file. Someone else opens it with **Install from file**, under the three dots of **Extensions**, and sees a picture of it before installing. A backdrop is data only: it runs no code. Share only a picture or a model you have the rights to.
+
+If you write programs, choose **For programmers: the backdrop guide** on the same page. It explains the format and the library for Python.
