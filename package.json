@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "node scripts/check.mjs",
-    "build": "astro build && node scripts/check-build.mjs",
+    "build": "astro build && node scripts/arabic-marks.mjs && node scripts/check-build.mjs",
     "preview": "astro preview",
     "links": "node scripts/outside-links.mjs"
   },

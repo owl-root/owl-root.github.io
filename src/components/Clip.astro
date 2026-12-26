@@ -9,7 +9,7 @@ const ar = Astro.locals.starlightRoute.lang === 'ar';
 const src = `/clips/${ar ? 'ar' : 'en'}/${name}`;
 ---
 <figure class="clip not-content">
-  <div class="frame">
+  <div class="frame" style={`background-image: url(${src}.webp)`}>
     <video src={`${src}.mp4`} poster={`${src}.webp`} width="1280" height="720" muted loop playsinline preload="none" aria-label={what}></video>
     <button type="button" data-play={ar ? 'تشغيل المقطع' : 'Play the clip'} data-stop={ar ? 'إيقاف المقطع' : 'Stop the clip'} aria-label={ar ? 'تشغيل المقطع' : 'Play the clip'}><Icon name="play" size={18} /><Icon name="pause" size={18} /></button>
   </div>
@@ -32,7 +32,7 @@ const src = `/clips/${ar ? 'ar' : 'en'}/${name}`;
 </script>
 <style>
   .clip { margin: 1.75rem 0 0; }
-  .frame { position: relative; overflow: hidden; border: 1px solid var(--sl-color-gray-5); border-radius: 8px; background: #181818; }
+  .frame { position: relative; overflow: hidden; border: 1px solid var(--sl-color-gray-5); border-radius: 8px; background: #181818 center / cover no-repeat; } /* the still lies under the clip, so the place is never empty while it loads */
   video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
   button { position: absolute; inset-block-end: 0.75rem; inset-inline-end: 0.75rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid rgb(255 255 255 / 0.18); border-radius: 6px; background: rgb(24 24 24 / 0.82); color: #f0f0f0; cursor: pointer; }
   button :global(.icon-pause), [data-on] button :global(.icon-play) { display: none; }

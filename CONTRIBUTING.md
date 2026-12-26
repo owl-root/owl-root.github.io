@@ -20,5 +20,6 @@ Corrections are welcome as [issues](https://github.com/owl-root/owl-root.github.
 - No promises and no comparisons with other products.
 - Examples use `127.0.0.1` or a machine of the reader. Never a real address.
 - A picture only where a control is hard to find, always with words that describe it, without names, targets or a mouse pointer in it.
+- A clip shows one action from start to end: no sound, no words added, under 700 KB, in both languages under the same name (`public/clips/en` and `public/clips/ar`), with a still beside it. The page must make sense without it.
 
 `npm run check` looks for most of this.
