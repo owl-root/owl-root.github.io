@@ -25,4 +25,6 @@ English pages are in `src/content/docs`, the Arabic ones in `src/content/docs/ar
 
 A change on `main` is checked and built. It appears on the site only after an owner approves that publication.
 
+The files of the version before stay for one more version, because browsers keep a page for ten minutes and need its styles.
+
 Copyright NIGHT ROOT team. See [LICENSE](LICENSE).
