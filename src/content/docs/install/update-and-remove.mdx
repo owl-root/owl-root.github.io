@@ -1,0 +1,62 @@
+---
+title: Update or remove OWL ROOT
+description: How to update the app, and how to remove it without losing your work.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+## Update the app
+
+<Steps>
+
+1. Open **Settings**, then **Updates**, and choose **Check for updates**.
+
+2. If there is a new version, choose **Update now**. The app checks the signature of the download before it installs anything.
+
+3. If the system asks for approval or for your password, give it. Then choose **Restart now**.
+
+</Steps>
+
+If **Check for updates automatically on launch** is on, the app looks for a new version each time it opens. It installs nothing until you choose **Update now**.
+
+On a computer that somebody else manages, the app may only tell you about a new version. Its administrator installs it.
+
+## Update Kali
+
+### On Windows
+
+Open **Settings**, then **Kali system**. The app's Kali is updated from there.
+
+### On Kali Linux
+
+Kali is your own system. Update it as you always do.
+
+## Remove the app
+
+### On Windows
+
+<Steps>
+
+1. Open **Settings**, then **Removal**. The page lists what the app installed, with its size.
+
+2. Mark what to remove. Removing the app keeps your data and Kali. Removing the app's own Kali is a separate choice.
+
+3. Choose **Remove selected** and read the question before you agree.
+
+</Steps>
+
+:::caution
+Removing the app's own Kali deletes every file and tool inside it, and nothing can restore them. Copy what you need to Windows first.
+:::
+
+You can also remove the app from the Windows settings, like any other program. That keeps your data and Kali.
+
+### On Kali Linux
+
+```bash
+sudo apt remove night-root
+```
+
+If you use the AppImage, delete its file. Your settings and results stay in both cases. To delete them too, open **Settings**, then **Removal** before you remove the app: the page shows the command.

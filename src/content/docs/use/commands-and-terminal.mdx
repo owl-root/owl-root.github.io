@@ -1,0 +1,49 @@
+---
+title: Find a command and run it
+description: From the library to the terminal, and what to do with the output.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+OWL ROOT writes a command from the library into the terminal, and you press Enter. Until then nothing runs, so you can read or change the line first.
+
+## Find a command
+
+- **By words.** Press Ctrl+Shift+K and type a task, a tool or an option. Search works in English and Arabic.
+- **By tool.** In the bar at the left edge, choose **Tools**, then a tool. The **Command panel** holds all its commands in groups. Ctrl+Shift+J shows and hides the panel.
+
+A star on a tool or a command keeps it among your favorites.
+
+## Fill it in and insert it
+
+<Steps>
+
+1. Read the card. Under the command, each option has its meaning.
+
+2. Fill in the values. A word in braces, such as `{TARGET}`, is a place for a value of yours. The app remembers the target for the next command.
+
+3. Choose **Insert into terminal**.
+
+4. Read the line in the terminal, then press Enter.
+
+</Steps>
+
+## If something is missing
+
+- **The tool is not installed.** The app says so and offers to type the install command. You run it.
+- **The command needs a file that Kali lacks**, such as a word list. Before it writes the command, the app offers to put the step that adds the file in front of it, on the same line. You see the whole line before you press Enter.
+
+## Read long output
+
+- **Organize output**, above the terminal, shows each command with its result as a card. Results of tools such as Nmap, Gobuster and Hydra become tables.
+- **Full output record**, in the menu of the terminal, holds the lines that have scrolled away. You can search it and save it to a file.
+
+:::note
+The record is kept in memory only. It is gone when you close the terminal, unless you save it.
+:::
+
+## What follows other rules
+
+Two parts of the app can run commands without your Enter, each with its own limits: [smart automation](/use/scan/), and an AI app that you connected and allowed. [How OWL ROOT protects you](/trust/security/) describes both.

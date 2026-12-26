@@ -1,0 +1,74 @@
+---
+title: Run a scan with smart automation
+description: Set a target you are allowed to test, choose a depth, and read what was found.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Smart automation runs a series of tools against one scope and lets each result decide what comes next. It finds hosts, services, web pages and possible vulnerabilities, and gathers them in one place.
+
+:::caution
+Have written permission before you start. A scan sends real traffic to the target, and some targets react badly to it.
+:::
+
+## Start a scan
+
+<Steps>
+
+1. In the bar at the left edge, choose **Smart automation**, then the **Run** tab.
+
+2. In **Target**, enter a domain, an IP address or a URL. To add more than one, press Enter after each.
+
+3. Choose a **Scan depth**. If you are not sure, keep **Balanced**.
+
+4. Open **Scan settings** if something must be left out, or if you want to approve every step yourself.
+
+5. Mark **I have written authorization to test these targets**. If you change the targets, the app asks again.
+
+6. Choose **Start scan**.
+
+</Steps>
+
+## Choose a depth
+
+| Depth | Time limit | Ports | Vulnerabilities it reports |
+| --- | --- | --- | --- |
+| Fast | 20 minutes | The 100 most common | Medium and above |
+| Balanced | 90 minutes | The 1000 most common | Medium and above |
+| Deep | 6 hours | All that Nmap knows | Low and above |
+| High risk | 30 minutes | The 1000 most common | High and above |
+
+The scan for vulnerabilities with nuclei is off at first. Turn it on in the **Strategies** tab.
+
+## What runs by itself, and what asks
+
+Under **How steps run** in the scan settings you choose one of two ways. With **With my approval**, no step runs until you approve it. With **Automatic**, the risk level of the step decides:
+
+| Risk level | Example | In automatic mode |
+| --- | --- | --- |
+| Passive | Looking up a name | Runs |
+| Safe | Scanning ports and services | Runs |
+| Intrusive | Testing for vulnerabilities | Asks once in a scan for each strategy |
+| Dangerous | Guessing passwords | Stays off until you allow dangerous steps, then asks every time |
+| Denial of service | Flooding a target | Never runs |
+
+Before each step the app compares its target with your scope. A step outside it is blocked and written in the audit log. There is one exception: a strategy that you wrote yourself may name something outside the scope. That step says so and waits for your approval.
+
+:::note
+Subdomain discovery is on at first. It asks public services about your target, so they learn its name. If the name must not leave your computer, turn that strategy off before you start.
+:::
+
+## Stop it
+
+**Stop all** ends every program the scan started. The scan also stops by itself after 5 failures in a row, or when the time limit of its depth is reached.
+
+## Read the results
+
+- **Findings** lists what was found, with its severity.
+- **Map** shows how the findings belong together.
+- **Reports** makes a report from them.
+- **Audit log** records every step that started, asked, was refused or was blocked.
+
+A finding is a hint from a tool, not a proof. Check it by hand before you report it to anyone.

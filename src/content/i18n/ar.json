@@ -1,0 +1,15 @@
+{
+  "fileTree.directory": "مجلد",
+  "heading.anchorLabel": "قسم «{{title}}»",
+  "404.text": "الصفحة غير موجودة. تأكد من الرابط أو استخدم البحث.",
+  "pagefind.clear_search": "مسح",
+  "pagefind.load_more": "عرض نتائج أخرى",
+  "pagefind.search_label": "البحث في الوثائق",
+  "pagefind.filters_label": "عوامل التصفية",
+  "pagefind.zero_results": "لا نتائج عن «[SEARCH_TERM]»",
+  "pagefind.many_results": "عدد النتائج عن «[SEARCH_TERM]»: [COUNT]",
+  "pagefind.one_result": "نتيجة واحدة عن «[SEARCH_TERM]»",
+  "pagefind.alt_search": "لا نتائج عن «[SEARCH_TERM]». هذه نتائج «[DIFFERENT_TERM]»",
+  "pagefind.search_suggestion": "لا نتائج عن «[SEARCH_TERM]». جرّب أحد هذه:",
+  "pagefind.searching": "جارٍ البحث عن «[SEARCH_TERM]»…"
+}

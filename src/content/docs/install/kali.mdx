@@ -1,0 +1,62 @@
+---
+title: Install on Kali Linux
+description: Install the package, or run the AppImage without installing.
+editions: kali
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+On Kali Linux, OWL ROOT works directly on your system and uses the tools you already have.
+
+## Choose a file
+
+| File | Size | Choose it if |
+| --- | --- | --- |
+| `night-root_*_amd64.deb` | About 7 MB | You want OWL ROOT installed like any other package |
+| `night-root_*_amd64.AppImage` | About 110 MB | You want to run it without installing |
+
+Both need Kali Linux (rolling) on a 64-bit Intel or AMD processor.
+
+## Install
+
+<Steps>
+
+1. Open the [releases page](https://github.com/amor1r00/night-root-releases/releases). Download the file you chose and `SHA256SUMS.txt` into the same folder.
+
+2. Check the file. In that folder, run:
+
+   ```bash
+   sha256sum -c SHA256SUMS.txt --ignore-missing
+   ```
+
+   Continue only if the line of your file ends with `OK`.
+
+3. Install the package:
+
+   ```bash
+   sudo apt install ./night-root_*_amd64.deb
+   ```
+
+   Or run the AppImage:
+
+   ```bash
+   chmod +x night-root_*.AppImage
+   ./night-root_*.AppImage
+   ```
+
+4. Open the app from the applications menu, or run `night-root` in a terminal. Read the terms, mark that you agree, and choose **I agree, continue**.
+
+</Steps>
+
+:::note
+The package is called `night-root`, the internal name of the project.
+:::
+
+## Remove it
+
+```bash
+sudo apt remove night-root
+```
+
+Your data stays on the computer.

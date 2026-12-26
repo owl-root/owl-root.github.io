@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A problem with the application
+    url: https://owl-root.github.io/help/
+    about: Look for the message first. The flag above Settings in the application reaches the team.
+  - name: A vulnerability
+    url: https://owl-root.github.io/trust/report-a-vulnerability/
+    about: Tell the team in private, not here.

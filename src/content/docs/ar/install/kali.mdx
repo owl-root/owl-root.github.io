@@ -1,0 +1,62 @@
+---
+title: التثبيت على كالي لينكس
+description: ثبّت الحزمة، أو شغّل ملف AppImage من دون تثبيت.
+editions: kali
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+يعمل OWL ROOT على كالي لينكس مباشرة، ويستخدم الأدوات الموجودة على نظامك.
+
+## اختر ملفاً
+
+| الملف | الحجم | اختره إذا |
+| --- | --- | --- |
+| `night-root_*_amd64.deb` | نحو 7 ميغابايت | أردت تثبيت OWL ROOT مثل أي حزمة أخرى |
+| `night-root_*_amd64.AppImage` | نحو 110 ميغابايت | أردت تشغيله من دون تثبيت |
+
+يحتاج كلاهما إلى كالي لينكس (الإصدار المتجدد) على معالج Intel أو AMD بمعمارية 64 بت.
+
+## ثبّت
+
+<Steps>
+
+1. افتح [صفحة الإصدارات](https://github.com/amor1r00/night-root-releases/releases). نزّل الملف الذي اخترته والملف `SHA256SUMS.txt` إلى المجلد نفسه.
+
+2. تحقق من الملف. في ذلك المجلد، نفّذ:
+
+   ```bash
+   sha256sum -c SHA256SUMS.txt --ignore-missing
+   ```
+
+   لا تتابع إلا إذا انتهى سطر ملفك بالكلمة `OK` في النتيجة.
+
+3. ثبّت الحزمة:
+
+   ```bash
+   sudo apt install ./night-root_*_amd64.deb
+   ```
+
+   أو شغّل ملف AppImage:
+
+   ```bash
+   chmod +x night-root_*.AppImage
+   ./night-root_*.AppImage
+   ```
+
+4. افتح التطبيق من قائمة التطبيقات، أو نفّذ `night-root` في الطرفية. اقرأ الشروط، وأشّر على موافقتك، ثم اختر **أوافق والمتابعة**.
+
+</Steps>
+
+:::note
+اسم الحزمة `night-root`، وهو الاسم الداخلي للمشروع.
+:::
+
+## أزله
+
+```bash
+sudo apt remove night-root
+```
+
+تبقى بياناتك على الجهاز.

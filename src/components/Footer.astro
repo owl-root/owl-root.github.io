@@ -1,0 +1,29 @@
+---
+// Previous and next page, then the line about whose names these are. The same on every page.
+import Pagination from '@astrojs/starlight/components/Pagination.astro';
+const ar = Astro.locals.starlightRoute.lang === 'ar';
+const base = ar ? '/ar' : '';
+const mistake = 'https://github.com/owl-root/owl-root.github.io/issues/new?template=page.yml&page=' + encodeURIComponent(Astro.url.pathname);
+---
+<footer>
+  <Pagination />
+  <div class="legal">
+    <nav>
+      <a href={`${base}/trust/terms/`}>{ar ? 'الشروط والترخيص' : 'Terms and license'}</a>
+      <a href={`${base}/trust/privacy/`}>{ar ? 'الخصوصية' : 'Privacy'}</a>
+      <a href={`${base}/trust/authorized-use/`}>{ar ? 'الاستخدام المصرّح به' : 'Authorized use'}</a>
+      <a href={`${base}/trust/trademarks-and-notices/`}>{ar ? 'العلامات التجارية والتراخيص' : 'Trademarks and notices'}</a>
+      <a href={mistake}>{ar ? 'الإبلاغ عن خطأ في هذه الصفحة' : 'Report a mistake on this page'}</a>
+    </nav>
+    <p>{ar
+      ? 'من فريق NIGHT ROOT. مشروع مستقل لا يتبع OffSec ولا Microsoft. اسم KALI LINUX ™ علامة تجارية لشركة OffSec.'
+      : 'By the NIGHT ROOT team. An independent project, not affiliated with OffSec or Microsoft. KALI LINUX ™ is a trademark of OffSec.'}</p>
+  </div>
+</footer>
+<style>
+  footer { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+  .legal { border-top: 1px solid var(--sl-color-hairline-light); padding-top: 1.25rem; font-size: 0.8125rem; color: var(--sl-color-gray-3); }
+  nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  a { color: var(--sl-color-gray-2); text-underline-offset: 0.2em; }
+  p { margin: 0.75rem 0 0; }
+</style>

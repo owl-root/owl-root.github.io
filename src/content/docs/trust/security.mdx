@@ -1,0 +1,53 @@
+---
+title: How OWL ROOT protects you, and its limits
+description: What you may rely on, and what you may not.
+editions: both
+version: 0.1.0-beta.76
+---
+
+An app that runs security tools must be clear about what it does by itself. This page says what holds, and where it ends.
+
+## Commands from the library
+
+A command from the library is written into the terminal and waits. You press Enter. The app never presses it for you.
+
+## Smart automation
+
+- Before each step the app compares its target with your scope, and blocks a step that is outside it. A strategy you wrote yourself may name something outside the scope; that step waits for your approval.
+- Steps that test for vulnerabilities ask once in a scan. Guessing passwords is off until you allow it, and then asks every time. Tools that flood a target never run.
+- Each step is one program with its arguments. No shell reads them, so a strange name in a result can't become a command.
+- An audit log records what ran, what asked and what was refused. The app can tell when a line in it was changed or taken out. It can't tell when lines were cut from the end.
+
+[Run a scan](/use/scan/) describes the risk levels.
+
+## AI apps
+
+No AI app can reach OWL ROOT until you turn the connection on and pair the app yourself. For each group of actions you choose **Not allowed**, **Ask** or **Allowed**. If you choose **Allowed**, the app acts in that group without asking.
+
+Some things ask every time, whatever you chose:
+
+- changing the scope, starting a scan and approving a step
+- a command whose target can't be compared with the scope
+- writing a file to a place that keeps secrets or starts by itself
+
+## The browser inside the app
+
+Web pages in the built-in browser can't call the commands of the app. Downloads are not opened by themselves.
+
+## Packs and extensions
+
+- **Packs** hold tools, playbooks and themes. They are data and contain no program. The app shows every command in a pack before you install it.
+- **Extensions with code** are programs, and they are off until you turn them on. They run in an isolated box inside Kali, without network and without your files. That box was tested in the Kali of the Windows edition. It has not been tested on an installed Kali yet, and nobody outside the team has reviewed it.
+
+## Updates
+
+An update must carry the team's signature. The app refuses it otherwise. The same holds for the list of the store.
+
+## Where it ends
+
+- **WSL is not a security boundary.** On Windows, Kali runs through WSL. Microsoft writes that it "is not a security sandbox for running untrusted code" ([WSL security model](https://wsl.dev/technical-documentation/security/)). A program in that Kali has the trust of your Windows account. Open files you don't trust in a virtual machine of their own.
+- **The app can't know whether you have permission.** It asks, and it believes your answer.
+- **It can't protect a computer whose administrator works against you.**
+- **The tools are the work of others.** Each has its own faults and its own updates. Keep Kali up to date.
+
+If you find a way around one of these protections, [report it](/trust/report-a-vulnerability/).

@@ -1,0 +1,104 @@
+---
+title: Fix a problem
+description: The messages of the app, and what to do about each.
+editions: both
+version: 0.1.0-beta.76
+---
+
+Find the message as you see it on the screen, or search for it with Ctrl+K.
+
+## Setup on Windows
+
+### Windows protected your PC
+
+This is the SmartScreen notice. The installer has no publisher certificate that Windows recognizes. [Check the file](/install/verify/) first. If it passes, choose **More info**, then **Run anyway**.
+
+### Virtualization is turned off on your computer
+
+WSL needs it. Restart the computer, open the BIOS or UEFI settings, and turn on Intel VT-x, AMD-V or SVM. The name depends on the maker. Then open OWL ROOT again.
+
+### The permission prompt was declined
+
+Windows asked for approval and the answer was No. Press the button again and choose **Yes**. If your account may not approve, ask the administrator of the computer.
+
+### The WSL install didn't finish
+
+Restart the computer and try again. If it stops again, open **Technical details** under the message and send them to the team.
+
+### The download failed
+
+Check your internet connection and try again. A company or school network may block the download; try another network if you can.
+
+### There isn't enough free space on the drive
+
+Kali needs about 16 GB with the tools and 4 GB without them. Free some space, choose another drive under **Install on**, or leave the tools out and add them later.
+
+### Windows is waiting for a restart to finish an earlier update
+
+Restart the computer, then open OWL ROOT again. Setup continues.
+
+### WSL needs an update and it couldn't be updated automatically
+
+Open PowerShell and run:
+
+```powershell
+wsl --update
+```
+
+Then try again in the app.
+
+### Kali is ready, but installing the tools didn't finish
+
+You can work now. To add the tools, open **Settings**, then **Tools**.
+
+### Kali is ready, but its update did not finish
+
+You can work now. To finish the update, open **Settings**, then **Kali system**.
+
+## Commands and the terminal
+
+### This tool is not installed
+
+The tool is in the library but not in your Kali. Choose **Type the install command**, read the line and press Enter.
+
+### No such file or directory
+
+The command names a file that is not there. If it is a word list, insert the command from the library again: the app offers to add the file first. If it is a file of yours, check the path.
+
+### corrupt history file
+
+A power cut damaged the history of your commands. Open a new terminal: the app mends the file first and keeps the damaged one beside it.
+
+## Smart automation
+
+### Enter the target you want to scan
+
+The target field is empty, or what you typed was not added yet. Type a domain, an IP address or a URL, then press Enter.
+
+### Confirm that you are authorized to test these targets before starting
+
+The box above **Start scan** is not marked. The app asks again when the targets change.
+
+### The run stopped on its own
+
+There were 5 failures in a row, or the time limit of the depth was reached. Open the last steps to see their output. If the target stopped answering, wait before you try again.
+
+## Updates
+
+### Couldn't connect
+
+Check your internet connection, then choose **Check again**.
+
+### Invalid update signature
+
+The app stopped because the file does not carry the team's signature. Nothing was installed. Try again later. If it happens again, [report it](/trust/report-a-vulnerability/).
+
+### Install didn't finish
+
+The password prompt was closed, or your account may not install programs. Choose **Update now** again and enter your password.
+
+## If your message is not here
+
+Press the flag above **Settings** and choose **Problem**. You need no account, and the answer comes to the same window, under **My reports**.
+
+Say what you were doing, what appeared and what you expected. A picture helps. Hide targets, passwords and client data in it before you send it.

@@ -1,0 +1,41 @@
+---
+title: Check a downloaded file
+description: Compare your file with the list the team publishes beside it.
+editions: both
+version: 0.1.0-beta.76
+---
+
+Each release comes with a list of SHA-256 numbers, one for each file. If a file changes by a single letter, its number changes. Compare the two before you install.
+
+## On Kali Linux
+
+Download `SHA256SUMS.txt` into the folder of the file, and run there:
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```
+
+The line of your file must end with `OK`.
+
+## On Windows
+
+Open PowerShell in the folder of the file and run:
+
+```powershell
+Get-FileHash .\OWL-ROOT_*_x64-setup.exe -Algorithm SHA256
+```
+
+Open `SHA256SUMS-windows.txt` from the same release. The number in it must be the one you see. Capital and small letters count as the same.
+
+## What the result means
+
+- **The numbers match.** Your file is the one on the releases page, and it arrived whole.
+- **They differ.** Delete the file and download it again. If they differ again, don't open it, and tell the team.
+
+A matching number does not prove who made the file, because the list and the file come from the same page. That is why the address of the page matters:
+
+```text
+https://github.com/amor1r00/night-root-releases/releases
+```
+
+Updates that you install from inside the app need no check by hand. They carry the team's signature, and the app refuses a file whose signature does not match.

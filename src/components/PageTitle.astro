@@ -1,0 +1,26 @@
+---
+// The title of a page, and under it which edition and version the page is about.
+const { entry, lang, id } = Astro.locals.starlightRoute;
+const ar = lang === 'ar';
+const { title, description, editions, version } = entry.data as any;
+const names = ar
+  ? { windows: 'نسخة ويندوز', kali: 'نسخة كالي', both: 'نسختا ويندوز وكالي' }
+  : { windows: 'Windows edition', kali: 'Kali edition', both: 'Windows and Kali editions' };
+const home = id === '' || id === 'ar' || id === 'index' || id === 'ar/index';
+---
+<h1 id="_top">{title}</h1>
+{!home && description && <p class="lead">{description}</p>}
+{editions && (
+  <dl class="about">
+    <div><dt>{ar ? 'تنطبق على' : 'Applies to'}</dt><dd>{names[editions as keyof typeof names]}</dd></div>
+    {version && <div><dt>{ar ? 'الإصدار' : 'Version'}</dt><dd dir="ltr">{version}</dd></div>}
+  </dl>
+)}
+<style>
+  h1 { margin: 0; font-size: var(--sl-text-h1); line-height: var(--sl-line-height-headings); font-weight: 700; color: var(--sl-color-white); text-wrap: balance; }
+  .lead { margin: 0.75rem 0 0; font-size: 1.125rem; color: var(--sl-color-gray-2); max-width: 62ch; }
+  .about { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin: 1.25rem 0 0; font-size: 0.875rem; }
+  .about div { display: flex; gap: 0.5rem; }
+  dt { color: var(--sl-color-gray-3); }
+  dd { margin: 0; color: var(--sl-color-gray-1); }
+</style>

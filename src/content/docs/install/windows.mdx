@@ -1,0 +1,93 @@
+---
+title: Install on Windows
+description: From the download to a working Kali terminal on Windows 10 or 11.
+editions: windows
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+On Windows, OWL ROOT runs an official Kali Linux through the Windows Subsystem for Linux (WSL 2). The app installs what is missing.
+
+## Before you begin
+
+| | What you need |
+| --- | --- |
+| Windows | Windows 10 version 2004 or later, or Windows 11, on a 64-bit Intel or AMD processor |
+| Virtualization | Turned on in the BIOS or UEFI settings |
+| Free space | About 16 GB with the tools, or 4 GB without them. The Windows drive needs 1 GB of it for the download |
+| Internet | The installer is about 5 MB. Kali is downloaded during setup, and the tools add about 2 GB |
+| Approval | An administrator's approval, for the installer and for WSL |
+| Age | 18, or the age of legal majority where you live |
+
+## Install the app
+
+<Steps>
+
+1. Open the [releases page](https://github.com/amor1r00/night-root-releases/releases) and download the newest file whose name ends in `x64-setup.exe`.
+
+2. Check the file. In the folder of the download, open PowerShell and run:
+
+   ```powershell
+   Get-FileHash .\OWL-ROOT_*_x64-setup.exe -Algorithm SHA256
+   ```
+
+   Compare the result with the line in `SHA256SUMS-windows.txt` on the same releases page. If they differ, delete the file and download it again.
+
+3. Run the file. If Windows asks for approval, choose **Yes**.
+
+</Steps>
+
+:::caution
+Windows may say that it protected your PC (SmartScreen). The installer has no publisher certificate that Windows recognizes. If the file passed the check in step 2, choose **More info**, then **Run anyway**.
+:::
+
+## Set up Kali
+
+<Steps>
+
+1. Open OWL ROOT, read the terms, mark that you agree, and choose **I agree, continue**.
+
+2. If WSL is not installed, choose **Install WSL**, then choose **Yes** when Windows asks. If Windows must restart, save your open work first. After the restart OWL ROOT opens by itself and continues.
+
+3. Enter a username and a password for Kali. The username takes lowercase letters and digits, and starts with a letter. Keep the password: commands that start with `sudo` ask for it.
+
+4. Decide whether to install the tools now. With the tools, setup takes 10 to 30 minutes longer, depending on your internet. Without them, you can add them later in **Settings**, under **Tools**.
+
+5. If your computer has more than one drive, choose one under **Install on**. The app can't move Kali to another drive afterwards.
+
+6. Choose **Install Kali & set up**. Leave the app open until it says **Done! Kali is ready.**
+
+</Steps>
+
+## Check that it works
+
+In the terminal at the bottom of the window, run:
+
+```bash
+grep PRETTY_NAME /etc/os-release
+```
+
+The answer names Kali:
+
+```text
+PRETTY_NAME="Kali GNU/Linux Rolling"
+```
+
+## What to know about this Kali
+
+- It belongs to OWL ROOT. Its files and settings are separate from your other WSL distributions.
+- It is not a security boundary. Microsoft writes that WSL "is not a security sandbox for running untrusted code" ([WSL security model](https://wsl.dev/technical-documentation/security/)). Open files you don't trust in a virtual machine of their own.
+- Wireless monitor mode does not work in it, so setup leaves out wifite, kismet and reaver.
+
+## If setup stops
+
+| The message | What to do |
+| --- | --- |
+| Virtualization is turned off on your computer | Turn it on in the BIOS or UEFI settings, where it is called Intel VT-x, AMD-V or SVM. Then try again |
+| The permission prompt was declined | Press the button again and choose **Yes** |
+| There isn't enough free space on the drive | Free some space or choose another drive, then try again |
+| Windows is waiting for a restart to finish an earlier update | Restart the computer and open OWL ROOT again |
+| WSL needs an update and it couldn't be updated automatically | Run `wsl --update` in PowerShell, then try again |
+
+If you closed the app partway, open it and enter the username and password again. Kali itself is not downloaded a second time.

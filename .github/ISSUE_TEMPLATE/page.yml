@@ -1,0 +1,17 @@
+name: A mistake on a page
+description: Something on the site is wrong, unclear or missing. خطأ في صفحة من صفحات الموقع
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page / الصفحة
+      placeholder: /install/windows/
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong? / ما الخطأ؟
+      description: Do not write targets, passwords or client data. لا تكتب أهدافاً أو كلمات مرور أو بيانات عملاء.
+    validations:
+      required: true

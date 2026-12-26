@@ -1,0 +1,58 @@
+---
+title: Your first session
+description: Choose a command from the library, understand it, and run it on your own system.
+editions: both
+version: 0.1.0-beta.76
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+In this lesson you ask Nmap whether a computer answers. The computer is your own: `127.0.0.1` always means the system the command runs on, so nothing is sent to anyone else.
+
+You need OWL ROOT with Kali ready, and Nmap in it. On Windows, setup installs Nmap with the tools.
+
+## Choose the command
+
+<Steps>
+
+1. In the bar at the left edge, choose **Tools**. Under **Network scanning**, choose **Nmap**.
+
+2. Read the card. The title says what the command does. The line under it explains the option: `-sn` looks for computers and does not scan their ports.
+
+3. In **Target**, type:
+
+   ```text
+   127.0.0.1
+   ```
+
+</Steps>
+
+![The card of the Nmap command: the target 127.0.0.1, the finished command, the button that inserts it into the terminal, and the meaning of the option -sn.](../../../assets/en/command.png)
+
+## Run it
+
+<Steps>
+
+1. Choose **Insert into terminal**. The command appears in the terminal and waits. It has not run.
+
+2. Read it once more, then press Enter. The answer looks like this:
+
+   ```text
+   Nmap scan report for localhost (127.0.0.1)
+   Host is up.
+   Nmap done: 1 IP address (1 host up) scanned in 0.00 seconds
+   ```
+
+   "Host is up" means that the computer answered.
+
+3. Above the terminal, choose **Organize output**. The command and its result become one card, which says **Hosts up: 1**. To keep it, choose **Save a Markdown report**.
+
+</Steps>
+
+## What you learned
+
+- A card shows the command, your values and the meaning of each option before anything runs.
+- A command from the library waits in the terminal until you press Enter.
+- The output can be read as a card and saved as a report.
+
+Before you type any other target, read [Authorized use](/trust/authorized-use/).

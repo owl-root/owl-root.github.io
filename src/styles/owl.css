@@ -1,0 +1,61 @@
+/* The app's own neutral colours (its default theme) and one accent, used only for the chosen page,
+   focus and the main button. Links are underlined text, so colour is never the only sign. */
+:root {
+  --sl-font: 'Owl Sans';
+  --sl-font-mono: 'Cascadia Code', 'JetBrains Mono', 'DejaVu Sans Mono';
+  --sl-color-white: #f0f0f0; --sl-color-gray-1: #e6e6e6; --sl-color-gray-2: #cccccc; --sl-color-gray-3: #a3a3a3;
+  --sl-color-gray-4: #6e6e6e; --sl-color-gray-5: #3a3c3e; --sl-color-gray-6: #181818; --sl-color-black: #1e1e1e;
+  --sl-color-accent-low: #12352c; --sl-color-accent: #2dd4a8; --sl-color-accent-high: #7be6cb;
+  --sl-color-text-accent: var(--sl-color-white); --sl-color-text-invert: #042019;
+  --sl-color-hairline: #2b2b2b; --sl-color-hairline-light: #333537; --sl-color-hairline-shade: #2b2b2b;
+  --sl-color-bg-inline-code: #2a2c2e;
+  --owl-fill: #2dd4a8; --owl-on-fill: #042019; --owl-row: rgb(45 212 168 / 0.13);
+  --sl-text-h1: 2.125rem; --sl-text-h2: 1.5rem; --sl-text-h3: 1.1875rem; --sl-text-h4: 1.0625rem;
+  --sl-content-width: 46rem;
+  --sl-line-height: 1.7;
+}
+:root[data-theme='light'] {
+  --sl-color-white: #1a1b1c; --sl-color-gray-1: #242627; --sl-color-gray-2: #35383a; --sl-color-gray-3: #5b6163;
+  --sl-color-gray-4: #7f8587; --sl-color-gray-5: #cfd3d4; --sl-color-gray-6: #eef0f0; --sl-color-gray-7: #f6f7f7; --sl-color-black: #ffffff;
+  --sl-color-accent-low: #d8ece6; --sl-color-accent: #0b7359; --sl-color-accent-high: #075441;
+  --sl-color-text-accent: var(--sl-color-white); --sl-color-text-invert: #ffffff;
+  --sl-color-hairline: #e3e6e6; --sl-color-hairline-light: #dfe2e3; --sl-color-hairline-shade: #e3e6e6;
+  --sl-color-bg-inline-code: #eef0f0;
+  --owl-fill: #0b7359; --owl-on-fill: #ffffff; --owl-row: rgb(11 115 89 / 0.1);
+}
+/* Arabic letters carry dots and marks above and below: more room between lines. */
+:lang(ar) { --sl-line-height: 1.95; --sl-line-height-headings: 1.5; }
+
+.site-title { color: var(--sl-color-white); font-size: 1.0625rem; gap: 0.5rem; }
+.site-title img { height: 1.75rem; }
+:root[data-theme='light'] .site-title img { filter: invert(1) hue-rotate(180deg); }
+
+.sl-markdown-content a:not(.not-content *) { color: var(--sl-color-white); text-decoration-color: var(--sl-color-accent); text-underline-offset: 0.25em; }
+.sl-markdown-content :is(h2, h3):not(.not-content *) { font-weight: 700; }
+.sl-markdown-content h2:not(.not-content *) { margin-top: 2.75rem; }
+.sl-markdown-content strong { color: var(--sl-color-white); }
+
+/* The chosen page, marked as the app marks a chosen tool. */
+.sidebar-content a[aria-current='page'], .sidebar-content a[aria-current='page']:hover {
+  background: var(--owl-row); color: var(--sl-color-white); font-weight: 700; border-radius: 0 4px 4px 0; box-shadow: inset 2px 0 0 var(--sl-color-accent);
+}
+[dir='rtl'] .sidebar-content a[aria-current='page'] { border-radius: 4px 0 0 4px; box-shadow: inset -2px 0 0 var(--sl-color-accent); }
+
+/* The first page is one piece: no line between its title and its words. */
+[data-has-hero] .content-panel + .content-panel, html:not([data-has-sidebar]) .content-panel + .content-panel { border-top: 0; padding-top: 0; }
+/* Commands read left to right in both languages, whatever draws the block. */
+pre, pre code { direction: ltr; text-align: left; }
+
+/* Keys read left to right in both languages. */
+kbd { direction: ltr; unicode-bidi: isolate; }
+
+/* Two kinds of note only. Neutral ground, the kind is said in words. */
+.starlight-aside { border-radius: 6px; border: 1px solid var(--sl-color-hairline-light); background: var(--sl-color-gray-6); }
+.starlight-aside__title { color: var(--sl-color-white); font-size: 1rem; }
+.starlight-aside--caution { border-color: #6b5a3c; }
+.starlight-aside--caution .starlight-aside__title { color: #e2c08d; }
+:root[data-theme='light'] .starlight-aside--caution { border-color: #d9c08f; }
+:root[data-theme='light'] .starlight-aside--caution .starlight-aside__title { color: #6f4e00; }
+
+.sl-markdown-content img:not(.not-content *) { border: 1px solid var(--sl-color-hairline-light); border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
