@@ -2,7 +2,7 @@
 title: Update or remove OWL ROOT
 description: How to update the app, and how to remove it without losing your work.
 editions: both
-version: 0.1.0-beta.79
+version: 0.1.0-beta.80
 ---
 
 import { Steps } from '@astrojs/starlight/components';
@@ -22,6 +22,24 @@ import { Steps } from '@astrojs/starlight/components';
 If **Check for updates automatically on launch** is on, the app looks for a new version each time it opens. It installs nothing until you choose **Update now**.
 
 On a computer that somebody else manages, the app may only tell you about a new version. Its administrator installs it.
+
+## Go back to your data from before an update
+
+The first time a new version opens, the app keeps a copy of your data before it changes anything. The copies stay on your computer.
+
+<Steps>
+
+1. Open **Settings**, then **Updates**. Under **Copies of your data** each copy has its date and what it was made for.
+
+2. Choose **Restore** beside a copy, and read the question before you agree.
+
+3. The app keeps a copy of your present data, starts again, and opens with the data of the copy you chose.
+
+</Steps>
+
+A copy holds your favorites, commands and recipes, themes and interface settings, packs, and the strategies and results of the automation. It does not hold keys and passwords, what the assistant and paired apps may do, or your files in Kali. Packs you added after the copy was made stay.
+
+**Save a copy now** makes a copy whenever you like. The app keeps the last three copies of each kind. It does not restore a copy made by a later version than the one you have.
 
 ## Update Kali
 

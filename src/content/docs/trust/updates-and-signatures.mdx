@@ -2,7 +2,7 @@
 title: Updates and signatures
 description: Why a changed file does not get into your app.
 editions: both
-version: 0.1.0-beta.79
+version: 0.1.0-beta.80
 ---
 
 An update of the app and a pack from the store are both files from the internet. The app checks each of them before it uses it. A check that fails stops the install, and nothing on your computer changes.
@@ -11,7 +11,11 @@ An update of the app and a pack from the store are both files from the internet.
 
 The team signs every update with a private key. The matching public key is inside the app you already have. Before an update is installed, the app compares its signature with that key. A file from anyone else does not match and is refused, even if it comes from the right address.
 
-You decide when an update is installed. The app tells you that one is there.
+The list that says which version is the latest is signed too, with its notes and the addresses of its files. The app uses nothing in a list without that signature, and refuses one that is older than a list it has already seen. Whoever controls the network can delay the news of a new version, and can not change it.
+
+Every list has a date. When it has passed, the app says that it can not be certain that you have the latest version, and goes on working.
+
+You decide when an update is installed. The app tells you that one is there. Before a new version changes your data, it [keeps a copy](/install/update-and-remove/#go-back-to-your-data-from-before-an-update).
 
 ## A pack from the store
 

@@ -7,6 +7,16 @@ tableOfContents:
 
 Each line names the edition it belongs to. Older versions are on the [releases page](https://github.com/amor1r00/night-root-releases/releases).
 
+## 0.1.0-beta.80
+
+2026-12-27
+
+- All editions: the first time a new version opens, the app keeps a copy of your data before it changes anything, however the version was installed.
+- All editions: Settings, Updates lists the copies and restores one. Your present data is kept in a copy first, and a restore that the power cuts short is completed the next time the app opens.
+- All editions: you can save a copy whenever you like and delete any copy. The copies stay on your computer, and hold no keys, passwords or permissions.
+- All editions: the list that says which version is the latest carries the team's signature, and the app uses nothing in it without that.
+- All editions: the app refuses a list older than one it has seen, and says so when a list is past its date.
+
 ## 0.1.0-beta.79
 
 2026-12-26
@@ -124,13 +134,3 @@ Each line names the edition it belongs to. Older versions are on the [releases p
 - All editions: the hint about skipping is gone from the launch screens, and the team's line is larger and closer to the name.
 - All editions: supporting the project has a card in Home's side panel and a section at the end of Settings.
 - Windows: changing the Kali user name asks you to save edited files first. In earlier versions, unsaved text in the editor was lost.
-
-## 0.1.0-beta.70
-
-2026-12-24
-
-- All editions: when a command needs a file that is missing or still compressed in Kali, such as rockyou, the application says so and can write the installation or the unpacking before the command, on the same line. You run it yourself.
-- All editions: automation skips a step whose word list is missing and gives the reason.
-- All editions: library commands of hashcat, Gobuster, ffuf, dnsrecon, httpx, hashid and Ghidra are corrected for current versions of Kali, which changed their files or options.
-- All editions: up to 15 reports a day are accepted from each internet address. Reports from 0.1.0-beta.68 are accepted until 15 January 2027.
-- Windows: setup unpacks rockyou, and word lists lost during setup come back when the application starts.
