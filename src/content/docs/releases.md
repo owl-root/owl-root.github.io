@@ -7,6 +7,16 @@ tableOfContents:
 
 Each line names the edition it belongs to. Older versions are on the [releases page](https://github.com/amor1r00/night-root-releases/releases).
 
+## 0.1.0-beta.81
+
+2026-12-28
+
+- All editions: hold a tab and move it to put your open pages in another order, in the window and in the built-in browser. Home stays the first tab, and Escape puts the tab back.
+- All editions: Ctrl+Shift+Page Up and Ctrl+Shift+Page Down move the selected tab. The order returns with your session.
+- All editions: the time and the date show at the end of the bar at the bottom. Settings, Language and time offers 12 or 24 hours, the way of your system, or hides them.
+- All editions: when the new year begins, fireworks write its number over the open page for twenty seconds, or when the app is first opened that day. There is no sound and no connection, nothing that runs stops, and any click ends them.
+- All editions: where the system reduces motion, only a short message greets the new year. The fireworks can be previewed and turned off in Settings.
+
 ## 0.1.0-beta.80
 
 2026-12-27
@@ -120,17 +130,3 @@ Each line names the edition it belongs to. Older versions are on the [releases p
 - All editions: a report sent again after a lost connection is not created twice, and files that did not arrive can be sent again later.
 - All editions: the Privacy Policy names connections it did not mention before, so the terms are accepted again. Nothing connects to the internet by itself before that.
 - Windows: a first setup of Kali that was cut off is told at the next start, and closing the application during setup asks first.
-
-## 0.1.0-beta.71
-
-2026-12-24
-
-- All editions: moving a folder to another disk no longer loses what another program writes in it meanwhile. If the contents change during the move, nothing is moved. In earlier versions, files added or changed at that moment were deleted with the original. Updating is recommended.
-- All editions: a long conversation with the team shows the newest messages, and a message sent again after a failed connection is not written twice.
-- All editions: a report that the team may still answer is no longer dropped from the list when many are sent.
-- All editions: a ZAP report that was cut short no longer marks a finding as fixed.
-- All editions: the team's pictures are requested from Instagram once a day at most, also after a failure.
-- All editions: Settings opened with its shortcut from the terminal takes the keyboard, so Escape closes it and typing no longer reaches the terminal.
-- All editions: the hint about skipping is gone from the launch screens, and the team's line is larger and closer to the name.
-- All editions: supporting the project has a card in Home's side panel and a section at the end of Settings.
-- Windows: changing the Kali user name asks you to save edited files first. In earlier versions, unsaved text in the editor was lost.

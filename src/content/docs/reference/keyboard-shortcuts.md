@@ -2,7 +2,7 @@
 title: Keyboard shortcuts
 description: The keys of the app, the terminal and the files view.
 editions: both
-version: 0.1.0-beta.80
+version: 0.1.0-beta.81
 ---
 
 These are the keys as the app comes. You can change those of the first table in **Settings**, under **Shortcuts**. A shortcut follows the place of the key, so it works with an Arabic keyboard layout too.
