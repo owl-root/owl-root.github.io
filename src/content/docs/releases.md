@@ -7,6 +7,16 @@ tableOfContents:
 
 Each line names the edition it belongs to. Older versions are on the [releases page](https://github.com/amor1r00/night-root-releases/releases).
 
+## 0.1.0-beta.83
+
+2026-12-28
+
+- All editions: the app can stay beside the clock when you close its window. A scan, a command, a download or other work goes on, and a notification tells you when it is finished. With nothing running only the icon stays.
+- All editions: the app can start with the computer, without a window. Both choices are in Settings, under Startup and background, and are off until you turn them on.
+- All editions: restoring a copy of your data changes nothing unless what you have now could be kept first, and a restore that was cut short is finished at the next start. The list says what a copy does not hold.
+- Kali Linux: on a desktop without an area for icons, opening the app again brings its window back.
+- All editions: stability improvements, and fixes.
+
 ## 0.1.0-beta.82
 
 2026-12-28
@@ -108,16 +118,3 @@ Each line names the edition it belongs to. Older versions are on the [releases p
 - All editions: every entry of the title bar and right-click menus has an icon, and tools, recipes, extensions and earlier scans have a right-click menu of their own.
 - All editions: the icon marked in the side bar always matches the panel beside it.
 - All editions: in English, the arrow of a closed section points the right way.
-
-## 0.1.0-beta.73
-
-2026-12-25
-
-- All editions: a magnifier above the tools list finds a tool by its name, program or section, in Arabic and English.
-- All editions: a zsh command history damaged by a power cut, which showed "corrupt history file" in every new terminal, is mended before a terminal opens. The damaged file is kept beside it.
-- All editions: the question before leaving names every terminal in which a program runs, and any terminal that does not answer.
-- All editions: a finding is called fixed only when every strategy of the earlier scan stayed on for the whole scan. A step you ran yourself does not count.
-- All editions: a change made in automation a moment before the application closes is saved.
-- All editions: the records of two terminals can be saved at the same time.
-- All editions: when some files of a report did not arrive, you can leave them and write a new report.
-- All editions: the assistant says when its settings file was damaged and an earlier copy is used.

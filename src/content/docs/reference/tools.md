@@ -2,7 +2,7 @@
 title: Tools in the library
 description: Every tool the library explains, what it is for, and how many commands it has.
 editions: both
-version: 0.1.0-beta.82
+version: 0.1.0-beta.83
 ---
 
 The library explains 112 tools and subjects, with 540 commands. Each command says what it does and what each option means. To find one by the task instead, press Ctrl+Shift+K and type what you want to do.
