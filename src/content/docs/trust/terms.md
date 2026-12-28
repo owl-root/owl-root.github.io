@@ -3,7 +3,7 @@ title: Terms and license
 description: The terms and the license agreement of OWL ROOT.
 ---
 
-Version of this document: 2026-12-26. The app shows this same text before first use.
+Version of this document: 2026-12-28. The app shows this same text before first use.
 
 ## Terms of Use
 
@@ -57,6 +57,8 @@ You agree to indemnify and hold harmless the developers of OWL ROOT from any cla
 ### 8\. Termination
 
 Your rights under these Terms end automatically if you breach them. On termination you must stop using the Application and delete every copy you hold.
+
+If threats, extortion, repeated abuse, knowingly false reports, harmful files or a flood of messages reach the team from your computer, the team may stop you from sending it anything more or, in serious cases, stop the Application on that computer: for 30 days, for one year, or without a set end. Criticism and reports of faults are never a reason. The Application shows you the reason and the duration, and you can object once from the same page. Nothing on your computer is deleted, and Kali and its tools go on working outside the Application.
 
 
 ### 9\. Changes and contact

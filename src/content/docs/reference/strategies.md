@@ -2,7 +2,7 @@
 title: Strategies and risk levels
 description: What a scan runs, what starts each part, and what waits for you.
 editions: both
-version: 0.1.0-beta.81
+version: 0.1.0-beta.82
 ---
 
 [Smart automation](/use/scan/) runs strategies. Each one waits for something, such as the discovery of a web server, and then runs its steps on it.

@@ -3,7 +3,7 @@ title: Authorized use
 description: What you may do with OWL ROOT, and what you may not.
 ---
 
-Version of this document: 2026-12-26. The app shows this same text before first use.
+Version of this document: 2026-12-28. The app shows this same text before first use.
 
 ## Permitted use
 

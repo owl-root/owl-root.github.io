@@ -7,6 +7,15 @@ tableOfContents:
 
 Each line names the edition it belongs to. Older versions are on the [releases page](https://github.com/amor1r00/night-root-releases/releases).
 
+## 0.1.0-beta.82
+
+2026-12-28
+
+- All editions: news from the team shows on the start page, with pictures and videos when there are any. All of it is in What's new, under Team news, and one that you close does not come back.
+- All editions: when a part of the app is under maintenance, the app says so, and when it will return.
+- All editions: the Terms of Use and the Privacy Policy were updated, and the app asks you to accept them once. The policy describes the team's news, and the daily usage numbers that help to keep up quality and do not tell who you are.
+- All editions: performance and stability improvements, and fixes.
+
 ## 0.1.0-beta.81
 
 2026-12-28
@@ -14,8 +23,6 @@ Each line names the edition it belongs to. Older versions are on the [releases p
 - All editions: hold a tab and move it to put your open pages in another order, in the window and in the built-in browser. Home stays the first tab, and Escape puts the tab back.
 - All editions: Ctrl+Shift+Page Up and Ctrl+Shift+Page Down move the selected tab. The order returns with your session.
 - All editions: the time and the date show at the end of the bar at the bottom. Settings, Language and time offers 12 or 24 hours, the way of your system, or hides them.
-- All editions: when the new year begins, fireworks write its number over the open page for twenty seconds, or when the app is first opened that day. There is no sound and no connection, nothing that runs stops, and any click ends them.
-- All editions: where the system reduces motion, only a short message greets the new year. The fireworks can be previewed and turned off in Settings.
 
 ## 0.1.0-beta.80
 
@@ -114,19 +121,3 @@ Each line names the edition it belongs to. Older versions are on the [releases p
 - All editions: the records of two terminals can be saved at the same time.
 - All editions: when some files of a report did not arrive, you can leave them and write a new report.
 - All editions: the assistant says when its settings file was damaged and an earlier copy is used.
-
-## 0.1.0-beta.72
-
-2026-12-25
-
-- All editions: a review of the whole application, with corrections and no new features. Updating is recommended.
-- All editions: leaving or updating the application, and closing the tab of a Kali program, asks first when something is still running.
-- All editions: tools you added can be renamed again, and forms ask before they discard what you wrote.
-- All editions: a finding is called fixed only when the scan looked at everything the earlier one did, and what a scan found is kept when it is stopped or paused.
-- All editions: a name given as the target is scanned itself, and so is each name that shares an address with another.
-- All editions: the technical report contains everything that was found, and hiding passwords also covers keys and tokens.
-- All editions: an AI app always asks about files of secrets and about targets that cannot be compared with the scope. Agreeing to one step covers that step only.
-- All editions: a cut or damaged tar archive is reported, and a move that could not delete everything in the original says that the copy is whole.
-- All editions: a report sent again after a lost connection is not created twice, and files that did not arrive can be sent again later.
-- All editions: the Privacy Policy names connections it did not mention before, so the terms are accepted again. Nothing connects to the internet by itself before that.
-- Windows: a first setup of Kali that was cut off is told at the next start, and closing the application during setup asks first.
