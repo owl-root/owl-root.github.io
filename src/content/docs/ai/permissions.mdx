@@ -1,6 +1,6 @@
 ---
 title: What an AI app may do
-description: Every group of permissions, and what asks you each time.
+description: Every group of permissions, what asks you each time, and how to approve automatically.
 editions: both
 version: 0.1.0-beta.84
 ---
@@ -24,14 +24,32 @@ Each paired app has its own answer for each group: not allowed, ask, or allowed.
 
 Even with full control, the app asks you before:
 
+- a `sudo` command, or one that guesses passwords;
 - a change of the scope, the start of a scan, and the approval of a step;
 - a command whose target is unclear, or can not be compared with your scope;
-- a change to a file that starts by itself or holds secrets, such as `.zshrc`.
+- a change to a file that starts by itself or holds secrets, such as `.zshrc`;
+- installing a pack.
+
+## Approve automatically
+
+If these questions are in your way, turn on **Automatic approval** for the app, in **Settings** under **MCP**. From then on, what it asks for runs without a question, also in the groups you left at **Ask**. It is off until you choose it, for each app on its own.
+
+:::caution
+You no longer see a command before it runs. Text that the AI reads on a website or from a target may influence what it does, and what it does is your responsibility. Use it on systems you are authorized to test, and where a mistake can be put right.
+:::
+
+Three things do not change:
+
+- A group that is **Not allowed** stays not allowed.
+- If you set a scope, leaving it is asked about once, until you close the app.
+- The file with the permissions of the AI apps is asked about each time.
+
+The audit log says which requests were approved automatically. **Ask first** and **Read only** turn it off again.
 
 ## What is never possible
 
 - A flooding tool, or one that puts a service out of action, never runs.
-- An AI app does not install a pack or an extension by itself. You see every command in it and decide.
+- An AI app does not install an extension.
 - If a program asks for a password, you type it. It does not reach the AI app.
 
 :::note

@@ -18,6 +18,7 @@ Each line names the edition it belongs to. Older versions are on the [releases p
 - All editions: in the store, see the page of an extension before you install it and what is new in an update, go back to the version before, and choose which extensions you update yourself.
 - All editions: Running now lists the extensions at work and the memory each one uses.
 - All editions: write an extension in Python, Lua or C++ from inside the app, with a gallery of every part a page can have. Pages are experimental and may still change.
+- All editions: automatic approval is a new choice for each AI app you connect through MCP. What it asks for then runs without a question. It is off until you choose it, and what you denied stays denied.
 - All editions: the Terms of Use and the Privacy Policy describe extensions that read files you choose or ask websites. The app asks you to accept them once.
 - All editions: security and stability improvements, and fixes. Updating is recommended.
 
