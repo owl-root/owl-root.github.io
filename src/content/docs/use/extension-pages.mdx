@@ -1,0 +1,59 @@
+---
+title: Use an extension that has a page
+description: Open it, choose a file for it, send it a text, and see what it asks a website for.
+editions: both
+version: 0.1.0-beta.84
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+An extension with code can have a page of its own. The app draws that page, in its own look and language, so its fields, tables, trees, comparisons and charts work alike in every extension.
+
+:::note
+Pages are experimental. After an update of the app, an extension may need an update from its author.
+:::
+
+## Open a page
+
+<Steps>
+
+1. Press `Ctrl+Shift+K` and type the name of the extension or of its page.
+
+2. Choose it. It opens as a tab, and its program starts in [its box](/trust/extension-box/).
+
+</Steps>
+
+To have it at hand, choose **Pin to the start page**. A page that was open when you closed the app comes back without running, until you choose **Open**.
+
+## Give it a file
+
+An extension sees no file until you choose one, and it only reads it.
+
+- **Choose a file** takes one from your computer. The app copies it for the time being, and deletes the copy with the page.
+- Write the path of a file in Kali, and it is opened where it is, without a copy.
+
+Long work shows how far it has come. **Stop** ends it and keeps what it found.
+
+## Send it a text
+
+Mark a text in the terminal, open the menu with the right button, then choose **Send to**. The menu lists the extensions that take a text. The same button is beside the results on the page of an extension.
+
+## When it asks a website
+
+Some extensions fetch something from a website, for example the description of a vulnerability. The names of those websites are shown before you install the extension, and above its page.
+
+- Nothing is sent until you press something on the page.
+- What you type there can be a part of the request, and the website sees your address on the internet.
+- **Requests** lists all that the extension asked for since the app was opened, and what was sent.
+- While the [VPN](/use/proxy-and-vpn/) of the app is on, the Windows edition stops these requests, because they would leave from your own address. Its page then offers to send them anyway, until the app is closed.
+
+## See what runs
+
+**Running now**, in the section **Extensions**, lists the extensions at work, how long, and the memory each one uses. **Stop** ends one. An extension that nobody uses stops by itself after a minute.
+
+## Updates
+
+The page of an extension in the store shows what is new in a version and who owns it. If it changed hands since your version, the app says so.
+
+- **I update it myself** keeps an extension at its version until you decide.
+- **Go back** puts the version before in the place of the installed one. Its data stay as they are.

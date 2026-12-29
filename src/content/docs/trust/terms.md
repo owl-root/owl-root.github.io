@@ -3,7 +3,7 @@ title: Terms and license
 description: The terms and the license agreement of OWL ROOT.
 ---
 
-Version of this document: 2026-12-28. The app shows this same text before first use.
+Version of this document: 2026-12-29. The app shows this same text before first use.
 
 ## Terms of Use
 
@@ -34,7 +34,7 @@ Kali Linux, the Windows Subsystem for Linux, the security tools and any AI servi
 
 Kali Linux is a trademark of OffSec Services Limited. Windows and WSL are trademarks of Microsoft Corporation. OWL ROOT is an independent project and is not affiliated with, sponsored or endorsed by them.
 
-Extensions with code (optional, off by default) are programs written by others, each under its own license. They run in an isolated box without network and without access to your files. The team reads the source of the extensions in its store and builds them itself; this review lowers the risk and does not guarantee that they are free of defects. An extension installed from a file has not been reviewed, and you install it at your own risk. The team may stop any extension with code that turns out to be harmful on every device where it is installed, and the Application shows the reason.
+Extensions with code (optional, off by default) are programs written by others, each under its own license. They run in an isolated box without network, and see of your files only those you choose for them, for reading only. An extension that needs something from the internet names the sites before you install it; the Application then asks those sites for it, no others, and only when you press something on its page. A file you choose from your computer is copied for as long as its page is open, and then deleted. The team reads the source of the extensions in its store and builds them itself; this review lowers the risk and does not guarantee that they are free of defects. An extension installed from a file has not been reviewed, and you install it at your own risk. The team may stop any extension with code that turns out to be harmful on every device where it is installed, and the Application shows the reason.
 
 
 ### 5\. Updates

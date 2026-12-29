@@ -2,7 +2,7 @@
 title: The box extensions run in
 description: What an extension with code can not reach, and what stays your decision.
 editions: both
-version: 0.1.0-beta.83
+version: 0.1.0-beta.84
 ---
 
 Extensions with code bring a program written by someone else. Each one runs inside Kali in an isolated box. The feature is experimental, and off until you turn it on. Packs do not need a box: they are data, and nothing in them runs.
@@ -11,10 +11,10 @@ Extensions with code bring a program written by someone else. Each one runs insi
 
 | An extension has no way to | How |
 | --- | --- |
-| Reach the network | The box has none, and a second layer refuses every connection to the outside |
-| Read your files | It sees the system's own programs, and a small folder of its own that is empty at each start |
+| Reach the network | The box has none, and a second layer refuses every connection to the outside. What an extension needs from a website, the app asks for |
+| Read your files | It sees the system's own programs, a small folder of its own that is empty at each start, and a file only after you chose it |
 | Reach your Windows drives, or the other programs that are running | They are not in the box |
-| Use up your computer | It has a limit on memory and on the number of its processes |
+| Use up your computer | It has a limit on memory and on the number of its processes, and all extensions share one more limit |
 
 If one of these layers is missing on a computer, the extension does not start.
 
@@ -24,13 +24,16 @@ The box was tested in the Kali of the Windows edition. It has not been tested on
 
 ## What it can ask for
 
-Its page lists its permissions before you install it. There are three:
+Its page lists its permissions before you install it, with the reason for each:
 
 - To read the output of the programs it names.
 - To suggest a command, which goes into the terminal and waits for your Enter.
-- To keep a small amount of data of its own.
+- To keep a small amount of data of its own, up to 1 MB.
+- To read a file that you choose, each time. It can not change that file.
+- To ask the websites it names for something. The app sends the request, only when you press something on its page, and [lists every one](/use/extension-pages/#when-it-asks-a-website).
+- To draw a part of its page itself. That part runs in a closed view of its own, without network and without the app's commands. A press inside it lets it write to the clipboard.
 
-If it works on a file, you choose that file, each time. It receives a copy.
+An extension that may ask a website can not also have the permission to read your files or the output of your programs. You can take back any permission later, on the page of the extension.
 
 ## What stays your decision
 

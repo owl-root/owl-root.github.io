@@ -1,0 +1,51 @@
+---
+title: Write an extension
+description: Make an extension in Python, Lua or C++ from inside the app, and see it as you write.
+editions: both
+version: 0.1.0-beta.84
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+An extension is a small program and a description of it. Your program says what is on its page, and the app draws it. The tools for it are in the app.
+
+## Begin with a working example
+
+<Steps>
+
+1. Open **Extensions** and choose **Code extensions (experimental)** from the three dots to turn them on. Then choose **Create an extension** there.
+
+2. Choose the kind, **A page in a tab** or **A command and its answer**, and the language: Python, Lua or C++.
+
+3. Give it a name, then choose **Create**. The app makes a folder in Kali and runs the extension from it.
+
+4. Change a file and save it. The app reads the extension again, and draws its page anew.
+
+</Steps>
+
+A C++ extension has to be built. The app types the build command into the terminal, and you run it.
+
+## Find the part you need
+
+**Gallery of parts** shows everything a page can have, with the code of each example. Copy the one you need into your extension. **Developer guide** explains the rest, from permissions to long work.
+
+![The gallery of parts, a page that lists every part an extension can use and what each one is good for.](../../../assets/en/gallery.png)
+
+## Look at it as others will
+
+A bar above your page is there for you alone:
+
+- See the page in Arabic and in English, whatever the language of the app is.
+- **Narrow** shows it as in a small window.
+- **From the start** begins again, as for someone who opens it for the first time.
+- **Save this as a test** writes what you did on the page as a test of your extension.
+
+If the app finds a mistake, it says where it is and how to mend it. **Messages** shows everything the app and your extension said to each other.
+
+## Ask for little
+
+An extension asks for each permission by name, and says why. The user sees all of them before the install, and can take any of them back. Ask only for what the page needs: [what the box allows](/trust/extension-box/).
+
+## Give it to others
+
+**Pack for sharing** writes one file. Someone else installs it with **Install from file**, and the app says that nobody of the team read it.

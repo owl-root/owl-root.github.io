@@ -7,6 +7,20 @@ tableOfContents:
 
 Each line names the edition it belongs to. Older versions are on the [releases page](https://github.com/amor1r00/night-root-releases/releases).
 
+## 0.1.0-beta.84
+
+2026-12-30
+
+- All editions: an extension can open as a page in a tab, with fields, tables, trees, comparisons and charts, in the look and language of the app. Find it by name in the command search, or pin it to the start page.
+- All editions: an extension reads only the files you choose for it, from Kali or from your computer. Long work shows how far it has come, and can be stopped.
+- All editions: a text you mark in the terminal, or one from a page, goes straight to an extension that can read it.
+- All editions: an extension that asks a website names that website first and asks it only when you press. You can read every request it made.
+- All editions: in the store, see the page of an extension before you install it and what is new in an update, go back to the version before, and choose which extensions you update yourself.
+- All editions: Running now lists the extensions at work and the memory each one uses.
+- All editions: write an extension in Python, Lua or C++ from inside the app, with a gallery of every part a page can have. Pages are experimental and may still change.
+- All editions: the Terms of Use and the Privacy Policy describe extensions that read files you choose or ask websites. The app asks you to accept them once.
+- All editions: security and stability improvements, and fixes. Updating is recommended.
+
 ## 0.1.0-beta.83
 
 2026-12-28
@@ -107,14 +121,3 @@ Each line names the edition it belongs to. Older versions are on the [releases p
 - All editions: favorite tools stand under their sections, as in the tools list, and you order them within each section.
 - All editions: a long Arabic name in a side panel is shortened at its end, so its beginning can always be read.
 - All editions: the right-click menu of a tool, a recipe or a scan opens beside it instead of over the side bar.
-
-## 0.1.0-beta.74
-
-2026-12-25
-
-- All editions: the star in the side bar opens your favorite tools, in the order you choose. Add a tool with its star in the tools list, on its page, or in its right-click menu.
-- All editions: recipes have a side panel, with your own first and the ready ones by section.
-- All editions: automation has a side panel with the state of the scan, its settings, the strategies and earlier scans. One click prepares another scan like an earlier one, which you start yourself.
-- All editions: every entry of the title bar and right-click menus has an icon, and tools, recipes, extensions and earlier scans have a right-click menu of their own.
-- All editions: the icon marked in the side bar always matches the panel beside it.
-- All editions: in English, the arrow of a closed section points the right way.
