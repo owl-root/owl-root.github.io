@@ -2,7 +2,7 @@
 title: Look after Kali on Windows
 description: Update it, change its password and user name, and watch its size.
 editions: windows
-version: 0.1.0-beta.84
+version: 0.1.0-beta.85
 keywords: update Kali, disk space, WSL
 ---
 
@@ -36,13 +36,33 @@ Under **Kali user**, enter a new name. All terminals close, Kali restarts, and t
 
 ## Watch the size
 
-Kali lives in one large file on your drive. **Diagnostics**, in **Settings**, shows its length and the space that is left.
+Kali lives in one large file on your drive. **Kali health**, in **Settings**, shows its length, what its files really take, and the space that is left.
 
-That file grows when you add tools, and it does not shrink by itself when you delete something inside Kali. This command removes the packages that `apt` has already installed from its store, so that new files can use the space:
+That file grows when you add tools, and it does not shrink by itself when you delete something inside Kali. To give the difference back to Windows:
 
-```bash
-sudo apt clean
-```
+<Steps>
+
+1. This command removes the packages that `apt` has already installed from its store. Run it if you want more space back:
+
+   ```bash
+   sudo apt clean
+   ```
+
+2. Save your work in Kali. What runs in it stops in the next step.
+
+3. In **Settings**, open **Kali health**, and choose **Get the space back**. Do not close the app before it says how much came back.
+
+</Steps>
+
+## Memory and network
+
+The same page shows the memory that Kali takes. **Give memory back to Windows** returns what Kali holds of files it has read. **Memory limit** sets the most it may take, and applies to every Linux in your Windows account.
+
+On Windows 11, version 22H2 or later, **Network mode** can put Kali on your network with the addresses of Windows itself.
+
+## If Kali does not answer
+
+After the computer slept, Kali sometimes stops answering, and the app says so. In **Kali health**, choose **Start Kali again**. If that does not help, choose **Start all of WSL again**, which stops every Linux on this Windows. What was saved in Kali stays.
 
 ## Keep a copy
 

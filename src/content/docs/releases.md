@@ -7,6 +7,25 @@ tableOfContents:
 
 Each line names the edition it belongs to. Older versions are on the [releases page](https://github.com/amor1r00/night-root-releases/releases).
 
+## 0.1.0-beta.85
+
+2026-12-30
+
+- All editions: Arabic in the terminal reads in its own order, and the mouse selects the word it points at.
+- All editions: a terminal can stand in a window of its own, for example on a second screen, and come back. What runs in it goes on.
+- All editions: copy the whole output of the last command, move from one command to the next, and be told when a long one ends. Addresses, open ports and CVE numbers have a color.
+- All editions: every line of a terminal is kept while it is open, and you can type in all parts of a tab at once.
+- All editions: a key of your choice brings the terminal from any program. On Kali Linux it needs a desktop with X11.
+- All editions: a work journal writes down what you run, with its time and output and your notes, and makes a report of it. Nothing is written until you open one, and it stays on your computer.
+- All editions: a file of any kind and size opens for reading. The editor is new: quick in texts of up to 100 MB, with colors for code, and search and replace.
+- All editions: a target is where a scan begins, and a scope applies only when you set one. The time of a scan, its steps at once and the size of a network are yours to choose.
+- All editions: the assistant finds a model on your own computer, in Ollama or LM Studio, by itself.
+- Windows: Kali health, in Settings, gives back to Windows the space and memory that Kali no longer uses, and starts Kali again when it does not answer.
+- All editions: a safety card beside each extension says who read its code, what it connects to and what it sees of your files. An extension that needs another version of Python says so before it is installed.
+- All editions: if the page of the window stops, it comes back by itself, and you can report what happened. Putting settings back asks first.
+- All editions: the Privacy Policy describes the work journal. The app asks you to accept it once.
+- All editions: security and stability improvements, and fixes. Updating is recommended.
+
 ## 0.1.0-beta.84
 
 2026-12-30
@@ -113,12 +132,3 @@ Each line names the edition it belongs to. Older versions are on the [releases p
 - Windows: closing a terminal asks about the program that runs in it, also when another program had left that terminal.
 - Windows: removing Kali deletes only the disk of that Kali, and other files in its folder stay.
 - Kali Linux: closing the password question of an update no longer disconnects the AI apps.
-
-## 0.1.0-beta.75
-
-2026-12-25
-
-- All editions: in the Arabic interface, every side panel starts from the left, like the tools list: the icon, the name, then the count.
-- All editions: favorite tools stand under their sections, as in the tools list, and you order them within each section.
-- All editions: a long Arabic name in a side panel is shortened at its end, so its beginning can always be read.
-- All editions: the right-click menu of a tool, a recipe or a scan opens beside it instead of over the side bar.

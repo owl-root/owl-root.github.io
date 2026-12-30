@@ -1,0 +1,53 @@
+---
+title: Keep a journal of your work
+description: Let the app write down what you run in the terminal, and make a report of it.
+editions: both
+version: 0.1.0-beta.85
+keywords: log, notes, report, engagement, evidence
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+A work journal keeps what you did for one piece of work: each command, when it ran, how long it took, how it ended and what it printed, with your notes between them. Nothing is written until you open a journal.
+
+## Start one
+
+<Steps>
+
+1. In the bar at the left edge, choose **Work journal**, then **New journal**.
+
+2. Give it a name. If you like, say what it is about in **Target**.
+
+3. Leave **Hide passwords and keys** on, unless a password you find is the result you need to keep.
+
+4. Choose **Start writing**, and work in the terminal as always.
+
+</Steps>
+
+While a journal is being written in, the bar at the bottom says so with its name. **Stop writing** ends it, and **Start writing** goes on later. A journal that was open when you closed the app is written in again the next time.
+
+## What is written, and what is not
+
+- Commands you run in `zsh`, the usual shell of Kali, in any terminal of the app.
+- An SSH connection is one command, with all it showed.
+- A command that begins with a space is not written.
+- What a program draws over the whole screen, such as `vim`, is not output and is not kept.
+- Of one command, the first 256 MB of output are kept.
+
+## Work in it
+
+Press a command to see what it printed. The buttons beside it put it back into the terminal, copy it, add a note, mark it as important, or delete it. You can search the commands and notes, and show only what is important.
+
+A text you mark elsewhere can go in as a note: right-click it and send it to the journal.
+
+## Make a report
+
+**Report** writes a new file into your home folder in Kali. Choose everything or only what is important, how much of the output goes in, HTML or Markdown, and Arabic or English.
+
+:::caution
+Read the report before you hand it over. Passwords and keys are hidden where they are written in the known ways. One written in another way stays.
+:::
+
+## Where it is kept
+
+Journals stay on your computer, in the [data of the app](/reference/where-data-is-kept/). Nothing of them is sent, and neither the assistant nor a connected AI app can read them. What you delete from a journal is deleted from the disk.

@@ -2,7 +2,7 @@
 title: Strategies and risk levels
 description: What a scan runs, what starts each part, and what waits for you.
 editions: both
-version: 0.1.0-beta.84
+version: 0.1.0-beta.85
 ---
 
 [Smart automation](/use/scan/) runs strategies. Each one waits for something, such as the discovery of a web server, and then runs its steps on it.
@@ -33,7 +33,7 @@ Turn one on or off in the panel of smart automation. To change one, copy it firs
 | Level | What belongs to it | By itself, or not |
 | --- | --- | --- |
 | Passive | Looking up a name, or work on files you already have | Runs |
-| Safe | Finding hosts, ports, services and pages | Runs inside your scope |
+| Safe | Finding hosts, ports, services and pages | Runs |
 | Intrusive | Tests for weaknesses, which send unusual requests | Asks once for each strategy in a scan |
 | Dangerous | Guessing passwords, which can lock accounts | Stays off until you allow dangerous steps, then asks each time |
 | Denial of service | Flooding a target | Never runs |

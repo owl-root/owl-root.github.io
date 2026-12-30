@@ -9,7 +9,7 @@ export const sections: Section[] = [
     about: { en: 'What the app does, your first command, and a tour.', ar: 'ما يفعله التطبيق، وأمرك الأول، وجولة فيه.' } },
   { id: 'install', en: 'Install', ar: 'التثبيت', pages: ['install', 'install/windows', 'install/kali', 'install/verify', 'install/graphics-card', 'install/look-after-kali', 'install/update-and-remove', 'admin/many-computers'],
     about: { en: 'Choose your edition, install it and look after it.', ar: 'اختر نسختك وثبّتها واعتنِ بها.' } },
-  { id: 'use', en: 'Commands and terminal', ar: 'الأوامر والطرفية', pages: ['use/commands-and-terminal', 'use/builder', 'use/terminals', 'use/recipes', 'use/own-tools'],
+  { id: 'use', en: 'Commands and terminal', ar: 'الأوامر والطرفية', pages: ['use/commands-and-terminal', 'use/builder', 'use/terminals', 'use/work-journal', 'use/recipes', 'use/own-tools'],
     about: { en: 'Find a command, build one, and make the library yours.', ar: 'اعثر على أمر، أو ركّبه، واجعل المكتبة لك.' } },
   { id: 'auto', en: 'Smart automation', ar: 'الأتمتة الذكية', pages: ['use/scan', 'use/results-and-reports', 'use/attack-map', 'use/write-a-strategy', 'use/proxy-and-vpn'],
     about: { en: 'Scans in steps, their results, and the report.', ar: 'الفحص على خطوات، ونتائجه، وتقريره.' } },

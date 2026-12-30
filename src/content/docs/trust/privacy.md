@@ -3,11 +3,13 @@ title: Privacy
 description: What leaves your computer, and when.
 ---
 
-Version of this document: 2026-12-29. The app shows this same text before first use.
+Version of this document: 2026-12-30. The app shows this same text before first use.
 
 ## 1\. Data stays on your device
 
 OWL ROOT has no accounts. To keep up its quality it counts how many use it and what fails, without knowing who (see Usage numbers below). Your settings, favorites, strategies, findings, reports and audit log are stored only on your device, in the Application's data folder and inside your Kali environment. They leave it only through the connections listed below. The news of the team and the usage numbers are part of how the Application works; the others you start yourself or can turn off.
+
+Work journals (off until you open one): while a journal is open, the Application writes down the commands you run in its terminals, when and for how long they ran, what they printed, and your notes. They are stored only in the Application's data folder on your device, and the Application sends none of it. Passwords and keys written in the known ways are hidden before they are saved, unless you turn this off for that journal. The status bar shows when a journal is being written in, and you can stop it, delete an entry, or delete the whole journal at any time.
 
 
 ## 2\. Connections the Application makes

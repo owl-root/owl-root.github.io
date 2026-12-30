@@ -2,10 +2,10 @@
 title: Keyboard shortcuts
 description: The keys of the app, the terminal and the files view.
 editions: both
-version: 0.1.0-beta.84
+version: 0.1.0-beta.85
 ---
 
-These are the keys as the app comes. You can change those of the first table in **Settings**, under **Shortcuts**. A shortcut follows the place of the key, so it works with an Arabic keyboard layout too.
+These are the keys as the app comes. You can change those of the first table in **Settings**, under **Shortcuts**, and choose a key there that brings the terminal from any program. A shortcut follows the place of the key, so it works with an Arabic keyboard layout too.
 
 ## The app
 
@@ -22,6 +22,7 @@ These are the keys as the app comes. You can change those of the first table in 
 | Split down | Ctrl+Shift+E |
 | Next pane | Ctrl+Shift+N |
 | Maximize this pane | Ctrl+Shift+M |
+| Type in all panes of the tab | Ctrl+Shift+G |
 | Take back the last action | Ctrl+Shift+Y |
 
 ## The terminal
@@ -31,6 +32,7 @@ These are the keys as the app comes. You can change those of the first table in 
 | Copy the selected text | Ctrl+Shift+C |
 | Paste | Ctrl+Shift+V |
 | Search in the output | Ctrl+Shift+F |
+| Go to the command before, or the next one | Ctrl+Shift+Up, Ctrl+Shift+Down |
 
 In the terminal, the other keys with Ctrl and Alt belong to the shell. Ctrl+C stops a command, as everywhere in Linux.
 
@@ -48,4 +50,14 @@ In the terminal, the other keys with Ctrl and Alt belong to the shell. Ctrl+C st
 | Delete for good | Shift+Delete |
 | Show or hide hidden files | Ctrl+H |
 | Read the folder again | F5 |
-| Save in the editor | Ctrl+S |
+
+## The editor
+
+| Action | Keys |
+| --- | --- |
+| Save | Ctrl+S |
+| Search and replace | Ctrl+F |
+| Next match, match before | F3, Shift+F3 |
+| Go to a line | Ctrl+G |
+| Undo, redo | Ctrl+Z, Ctrl+Y |
+| Turn lines into a comment, and back | Ctrl+/ |

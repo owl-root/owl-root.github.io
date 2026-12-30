@@ -2,13 +2,13 @@
 title: Run a scan with smart automation
 description: Set a target you are allowed to test, choose a depth, and read what was found.
 editions: both
-version: 0.1.0-beta.84
+version: 0.1.0-beta.85
 ---
 
 import Clip from '../../../components/Clip.astro';
 import { Steps } from '@astrojs/starlight/components';
 
-Smart automation runs a series of tools against one scope and lets each result decide what comes next. It finds hosts, services, web pages and possible vulnerabilities, and gathers them in one place.
+Smart automation runs a series of tools against the targets you name and lets each result decide what comes next. It finds hosts, services, web pages and possible vulnerabilities, and gathers them in one place.
 
 <Clip name="scan" what="The target is this computer, the fast depth is chosen, the permission is confirmed, and the steps of the scan run one after the other." />
 
@@ -26,7 +26,7 @@ Have written permission before you start. A scan sends real traffic to the targe
 
 3. Choose a **Scan depth**. If you are not sure, keep **Balanced**.
 
-4. Open **Scan settings** if something must be left out, or if you want to approve every step yourself.
+4. Open **Scan settings** if something must be left out, if the scan must stay within your targets, or if you want to approve every step yourself.
 
 5. Mark **I have written authorization to test these targets**. If you change the targets, the app asks again.
 
@@ -43,6 +43,8 @@ Have written permission before you start. A scan sends real traffic to the targe
 | Deep | 6 hours | All that Nmap knows | Low and above |
 | High risk | 30 minutes | The 1000 most common | High and above |
 
+The time limit is the choice of the depth. Under **Running** in the scan settings you can set 6 to 72 hours or none, and how many steps work at once.
+
 The scan for vulnerabilities with nuclei is off at first. Turn it on in the **Strategies** tab.
 
 ## What runs by itself, and what asks
@@ -57,7 +59,14 @@ Under **How steps run** in the scan settings you choose one of two ways. With **
 | Dangerous | Guessing passwords | Stays off until you allow dangerous steps, then asks every time |
 | Denial of service | Flooding a target | Never runs |
 
-Before each step the app compares its target with your scope. A step outside it is blocked and written in the audit log. There is one exception: a strategy that you wrote yourself may name something outside the scope. That step says so and waits for your approval.
+## How far a scan goes
+
+A target is where the scan begins. What it finds on the way follows one of two choices, under **Scope** in the scan settings:
+
+- **Follow what belongs to the targets** is the usual one. Subdomains that are found are scanned too. Another host that appears, such as a mail server or a linked site, is listed under **Other hosts that appeared**, and is scanned only if you add it.
+- **Only these targets** draws a limit. A step outside the list is blocked and written in the audit log. A strategy that you wrote yourself may name something outside it: that step says so and waits for your approval.
+
+What you exclude is never touched, whichever you choose.
 
 :::note
 Subdomain discovery is on at first. It asks public services about your target, so they learn its name. If the name must not leave your computer, turn that strategy off before you start.
@@ -65,7 +74,7 @@ Subdomain discovery is on at first. It asks public services about your target, s
 
 ## Stop it
 
-**Stop all** ends every program the scan started. The scan also stops by itself after 5 failures in a row, or when the time limit of its depth is reached.
+**Stop all** ends every program the scan started. The scan also stops by itself after 5 failures in a row, or when its time limit is reached.
 
 ## Read the results
 

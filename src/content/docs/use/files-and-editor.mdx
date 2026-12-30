@@ -2,7 +2,7 @@
 title: Work with Kali's files
 description: Open, copy, compress and edit files without a command.
 editions: both
-version: 0.1.0-beta.84
+version: 0.1.0-beta.85
 ---
 
 import Clip from '../../../components/Clip.astro';
@@ -40,7 +40,13 @@ Ctrl+S saves. Two things protect your work:
 - **The file changed meanwhile.** If another program wrote to the file after you opened it, saving stops and you choose: load it again, or write over it.
 - **The app closed.** Choose **Enable recovery** in the editor to keep a local copy of what you have not saved. **Drafts** lists these copies.
 
-The editor is for text up to 2 MiB. A larger file, or one that is not text, opens with a program of Kali.
+Ctrl+F searches and replaces, and Ctrl+G goes to a line. The editor colors code by its language, which it knows from the name of the file or its first line.
+
+A text of up to 20 MB opens for editing at once. One of up to 100 MB is shown first, and **Edit here** opens it: that takes some seconds, and memory of about ten times its size.
+
+## Read a file of any size
+
+A larger file, or one that is not text, opens for reading, whatever its size: a word list of gigabytes, or a log that is still being written. It is read from the disk as you scroll. You can search it, go to a line, and copy the lines you choose. **Edit in the terminal** writes a `nano` command for it, and you press Enter.
 
 :::note
 A recovery copy is stored without further encryption. Leave it off for a file with secrets.

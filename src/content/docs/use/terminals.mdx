@@ -2,7 +2,7 @@
 title: Work with several terminals
 description: Split a terminal, move between its parts and keep a long output.
 editions: both
-version: 0.1.0-beta.84
+version: 0.1.0-beta.85
 ---
 
 import Clip from '../../../components/Clip.astro';
@@ -24,6 +24,18 @@ Some work needs two terminals side by side: a server in one, and the tool that s
 
 The same actions are above the terminal and in its right-click menu. Drag the line between two parts to change their size, and double-click it to make them equal.
 
+## Type in several at once
+
+In a tab with several parts, Ctrl+Shift+G sends what you type to all of them. The bar above the terminal shows how many get it, and ends it. A button in the corner of a part leaves that one out.
+
+## Put one in its own window
+
+**Move the terminal to its own window**, above the terminal and in its right-click menu, moves the tab with all its parts, for example to a second screen. What runs in it goes on. **Back to the main window** brings it back, and so does closing the window: nothing in it is ended.
+
+## Bring it from any program
+
+In **Settings**, under **Shortcuts**, choose a key for **Bring the terminal from any program**. It opens the app with the terminal ready to type in, and hides it again. It is off until you choose a key, and works while the app is open. On Kali Linux it needs a desktop with X11.
+
 ## Copy and paste
 
 - Ctrl+Shift+C copies the selected text, and Ctrl+Shift+V pastes.
@@ -32,8 +44,13 @@ The same actions are above the terminal and in its right-click menu. Drag the li
 ## Keep what a command printed
 
 - **Organize output** turns the results of known tools into tables, with a search over them. **Copy all as Markdown** and **Save a Markdown report** take them out of the app.
-- **Full output record** holds the lines that scrolled away, and saves them to a file.
+- Scroll up past the first line to go on reading: every line is kept while the terminal is open.
+- **Copy the last command's output**, in the right-click menu, copies all of it, also when it is longer than the screen. Ctrl+Shift+Up and Ctrl+Shift+Down go from one command to another.
+- **Full output record** holds every line, with a search, and saves them to a file.
+- [A work journal](/use/work-journal/) writes down each command with its output, for a report.
+
+A command that runs for more than 30 seconds while you look elsewhere tells you when it ends. This and the copy of one output work in `zsh`, the usual shell of Kali.
 
 ## Change its look
 
-**Settings**, under **Terminal**, has the font, its size, the shape of the cursor, and the number of lines each terminal shows. The colors follow the theme of the app.
+**Settings**, under **Terminal**, has the font, its size, the shape of the cursor, and the number of lines each terminal shows. The colors follow the theme of the app. Addresses, open ports and CVE numbers have a color where the program gives none; you can turn that off there.
